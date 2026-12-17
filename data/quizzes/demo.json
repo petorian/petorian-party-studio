@@ -1,0 +1,457 @@
+{
+  "id": "demo",
+  "title": "De Grote Vriendenavond",
+  "questions": [
+    {
+      "id": "q1",
+      "round": "Opwarmen",
+      "title": "Hoeveel zijden heeft een driehoek?",
+      "type": "choice",
+      "options": [
+        "Twee",
+        "Drie",
+        "Vier"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q2",
+      "round": "Opwarmen",
+      "title": "Hoeveel is twee plus twee?",
+      "type": "choice",
+      "options": [
+        "Drie",
+        "Vier",
+        "Vijf"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q3",
+      "round": "Opwarmen",
+      "title": "Wat is de helft van 100?",
+      "type": "choice",
+      "options": [
+        "25",
+        "50",
+        "75"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q4",
+      "round": "Opwarmen",
+      "title": "Hoeveel minuten zitten in twee uur?",
+      "type": "choice",
+      "options": [
+        "60",
+        "90",
+        "120"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q5",
+      "round": "Opwarmen",
+      "title": "Welk getal is een priemgetal?",
+      "type": "choice",
+      "options": [
+        "9",
+        "11",
+        "15"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q6",
+      "round": "Opwarmen",
+      "title": "Wat is 12 × 12?",
+      "type": "choice",
+      "options": [
+        "124",
+        "144",
+        "164"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q7",
+      "round": "Opwarmen",
+      "title": "Hoeveel graden telt een rechte hoek?",
+      "type": "choice",
+      "options": [
+        "45",
+        "90",
+        "180"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q8",
+      "round": "Opwarmen",
+      "title": "Wat is 25 procent van 80?",
+      "type": "choice",
+      "options": [
+        "10",
+        "20",
+        "40"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q9",
+      "round": "Opwarmen",
+      "title": "Welk getal volgt op 2, 4, 8, 16?",
+      "type": "choice",
+      "options": [
+        "24",
+        "30",
+        "32"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q10",
+      "round": "Opwarmen",
+      "title": "Hoeveel millimeter is één centimeter?",
+      "type": "choice",
+      "options": [
+        "10",
+        "100",
+        "1000"
+      ],
+      "correct": 0,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q11",
+      "round": "Denkwerk",
+      "title": "Wat is de wortel van 81?",
+      "type": "choice",
+      "options": [
+        "7",
+        "8",
+        "9"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q12",
+      "round": "Denkwerk",
+      "title": "Wat is 7 × 8?",
+      "type": "choice",
+      "options": [
+        "54",
+        "56",
+        "64"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q13",
+      "round": "Denkwerk",
+      "title": "Hoeveel vlakken heeft een kubus?",
+      "type": "choice",
+      "options": [
+        "4",
+        "6",
+        "8"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q14",
+      "round": "Denkwerk",
+      "title": "Wat is 1000 gedeeld door 8?",
+      "type": "choice",
+      "options": [
+        "125",
+        "150",
+        "175"
+      ],
+      "correct": 0,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q15",
+      "round": "Denkwerk",
+      "title": "Wat is 3 tot de derde macht?",
+      "type": "choice",
+      "options": [
+        "9",
+        "18",
+        "27"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q16",
+      "round": "Denkwerk",
+      "title": "Hoeveel seconden zitten in drie minuten?",
+      "type": "choice",
+      "options": [
+        "120",
+        "180",
+        "240"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q17",
+      "round": "Denkwerk",
+      "title": "Welk getal is even?",
+      "type": "choice",
+      "options": [
+        "31",
+        "42",
+        "53"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q18",
+      "round": "Denkwerk",
+      "title": "Wat is 15 + 27?",
+      "type": "choice",
+      "options": [
+        "32",
+        "42",
+        "52"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q19",
+      "round": "Denkwerk",
+      "title": "Wat is 9 × 9?",
+      "type": "choice",
+      "options": [
+        "72",
+        "81",
+        "90"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q20",
+      "round": "Denkwerk",
+      "title": "Hoeveel zijden heeft een zeshoek?",
+      "type": "choice",
+      "options": [
+        "5",
+        "6",
+        "8"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 500
+    },
+    {
+      "id": "q21",
+      "round": "Buzzer Arena",
+      "title": "Wat is 1/2 plus 1/4?",
+      "type": "buzzer",
+      "options": [
+        "1/6",
+        "2/6",
+        "3/4"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q22",
+      "round": "Buzzer Arena",
+      "title": "Wat is 10 procent van 250?",
+      "type": "buzzer",
+      "options": [
+        "15",
+        "25",
+        "50"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q23",
+      "round": "Buzzer Arena",
+      "title": "Wat is 11 × 11?",
+      "type": "buzzer",
+      "options": [
+        "111",
+        "121",
+        "131"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q24",
+      "round": "Buzzer Arena",
+      "title": "Wat is 64 gedeeld door 4?",
+      "type": "buzzer",
+      "options": [
+        "12",
+        "16",
+        "18"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q25",
+      "round": "Buzzer Arena",
+      "title": "Hoeveel is 13 + 19?",
+      "type": "buzzer",
+      "options": [
+        "30",
+        "32",
+        "34"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q26",
+      "round": "Buzzer Arena",
+      "title": "Wat is de omtrek van een vierkant met zijde 5?",
+      "type": "buzzer",
+      "options": [
+        "10",
+        "20",
+        "25"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q27",
+      "round": "Buzzer Arena",
+      "title": "Hoeveel graden is een halve draai?",
+      "type": "buzzer",
+      "options": [
+        "90",
+        "180",
+        "360"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q28",
+      "round": "Buzzer Arena",
+      "title": "Welk getal is het grootst?",
+      "type": "buzzer",
+      "options": [
+        "0,9",
+        "0,89",
+        "0,099"
+      ],
+      "correct": 0,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q29",
+      "round": "Buzzer Arena",
+      "title": "Wat is 20 × 15?",
+      "type": "buzzer",
+      "options": [
+        "200",
+        "250",
+        "300"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "q30",
+      "round": "Buzzer Arena",
+      "title": "Wat is 2 tot de vijfde macht?",
+      "type": "buzzer",
+      "options": [
+        "16",
+        "32",
+        "64"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "base": 500,
+      "bonus": 0
+    }
+  ],
+  "autoReveal": true
+}

@@ -1,0 +1,397 @@
+{
+  "id": "e110aa00-1e34-4cf5-9498-8024af60c644",
+  "title": "Voorbeeldquiz — Alle vraagtypes",
+  "autoReveal": true,
+  "questions": [
+    {
+      "id": "all-types-1",
+      "round": "Vraagtypes ontdekken",
+      "title": "Welke planeet staat bekend als de rode planeet? (Meerkeuze)",
+      "type": "choice",
+      "options": [
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250
+    },
+    {
+      "id": "all-types-2",
+      "round": "Vraagtypes ontdekken",
+      "title": "Een driehoek heeft drie zijden. (Waar of onwaar)",
+      "type": "truefalse",
+      "options": [
+        "Waar",
+        "Onwaar"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250
+    },
+    {
+      "id": "all-types-3",
+      "round": "Vraagtypes ontdekken",
+      "title": "Welke getallen zijn even? (Meerdere juiste antwoorden)",
+      "type": "multiple",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "correctValues": [
+        0,
+        2
+      ],
+      "partial": true
+    },
+    {
+      "id": "all-types-4",
+      "round": "Vraagtypes ontdekken",
+      "title": "Wat is de hoofdstad van Nederland? (Open antwoord)",
+      "type": "text",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "accepted": [
+        "Amsterdam"
+      ]
+    },
+    {
+      "id": "all-types-5",
+      "round": "Vraagtypes ontdekken",
+      "title": "Hoeveel kilometer is 1500 meter? (Getal invoeren)",
+      "type": "numeric",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "numeric": {
+        "answer": 1.5,
+        "tolerance": 0,
+        "unit": "km"
+      }
+    },
+    {
+      "id": "all-types-6",
+      "round": "Vraagtypes ontdekken",
+      "title": "Zet deze planeten vanaf de zon in de juiste volgorde. (Rangschikken)",
+      "type": "ranking",
+      "options": [
+        "Mercurius",
+        "Venus",
+        "Aarde",
+        "Mars"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "correctValues": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "partial": true
+    },
+    {
+      "id": "all-types-7",
+      "round": "Kijken en luisteren",
+      "title": "Welk bouwwerk zie je? (Afbeeldingsvraag)",
+      "type": "choice",
+      "options": [
+        "Eiffeltoren",
+        "Big Ben",
+        "Atomium"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "picture",
+      "media": {
+        "kind": "image",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c601.jpg"
+      }
+    },
+    {
+      "id": "all-types-8",
+      "round": "Kijken en luisteren",
+      "title": "Welk liedje hoor je? (Muziekquiz)",
+      "type": "choice",
+      "options": [
+        "Vader Jacob",
+        "Lang zal ze leven",
+        "Happy Birthday"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "music",
+      "media": {
+        "kind": "audio",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c605.wav"
+      }
+    },
+    {
+      "id": "all-types-9",
+      "round": "Kijken en luisteren",
+      "title": "Hoeveel tikken hoor je? (Raad het geluid)",
+      "type": "choice",
+      "options": [
+        "Twee",
+        "Drie",
+        "Vier"
+      ],
+      "correct": 1,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "sound",
+      "media": {
+        "kind": "audio",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c606.wav"
+      }
+    },
+    {
+      "id": "all-types-10",
+      "round": "Kijken en luisteren",
+      "title": "Hoeveel gekleurde ballen zie je in het filmpje? (Videovraag)",
+      "type": "choice",
+      "options": [
+        "Twee",
+        "Drie",
+        "Vier"
+      ],
+      "correct": 1,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "video",
+      "media": {
+        "kind": "video",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c607.mp4"
+      }
+    },
+    {
+      "id": "all-types-11",
+      "round": "Onthullen en reageren",
+      "title": "Wat komt tevoorschijn? (Pixel Reveal)",
+      "type": "choice",
+      "options": [
+        "Raket",
+        "Trein",
+        "Vliegtuig"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "pixel",
+      "presentation": "pixel",
+      "media": {
+        "kind": "image",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c602.png"
+      }
+    },
+    {
+      "id": "all-types-12",
+      "round": "Onthullen en reageren",
+      "title": "Welke bloem wordt zichtbaar? (Blur Reveal)",
+      "type": "choice",
+      "options": [
+        "Zonnebloem",
+        "Tulp",
+        "Madeliefje"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "blur",
+      "presentation": "blur",
+      "media": {
+        "kind": "image",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c603.png"
+      }
+    },
+    {
+      "id": "all-types-13",
+      "round": "Onthullen en reageren",
+      "title": "Welke planeet zie je? (Zoom Out)",
+      "type": "choice",
+      "options": [
+        "Aarde",
+        "Mars",
+        "Saturnus"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "zoom",
+      "presentation": "zoom",
+      "media": {
+        "kind": "image",
+        "src": "/media/e110aa00-1e34-4cf5-9498-8024af60c604.png"
+      }
+    },
+    {
+      "id": "all-types-14",
+      "round": "Onthullen en reageren",
+      "title": "Welke hoort er niet bij? (Welke hoort er niet bij?)",
+      "type": "choice",
+      "options": [
+        "Appel",
+        "Peer",
+        "Wortel",
+        "Banaan"
+      ],
+      "correct": 2,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "odd"
+    },
+    {
+      "id": "all-types-15",
+      "round": "Onthullen en reageren",
+      "title": "Een volwassen giraffe is vergeleken met twee meter: (Hoger of lager)",
+      "type": "choice",
+      "options": [
+        "Hoger",
+        "Lager"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250,
+      "template": "higherlower"
+    },
+    {
+      "id": "all-types-16",
+      "round": "Onthullen en reageren",
+      "title": "Druk op de buzzer: hoeveel dagen heeft een schrikkeljaar? (Buzzer Arena)",
+      "type": "buzzer",
+      "options": [
+        "365",
+        "366",
+        "364"
+      ],
+      "correct": 1,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 250
+    },
+    {
+      "id": "all-types-17",
+      "round": "Samen spelen",
+      "title": "Hoeveel kilometer is de aarde ongeveer rond bij de evenaar? (Schatting)",
+      "type": "estimate",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 0,
+      "numeric": {
+        "answer": 40075,
+        "tolerance": 0,
+        "unit": "km"
+      }
+    },
+    {
+      "id": "all-types-18",
+      "round": "Samen spelen",
+      "title": "Wie zou de beste reisleider zijn? (Stem op een speler)",
+      "type": "vote",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 0,
+      "bonus": 0,
+      "allowSelfVote": false
+    },
+    {
+      "id": "all-types-19",
+      "round": "Samen spelen",
+      "title": "Wat kies jij voor een vrije middag? (Stem op een antwoord)",
+      "type": "poll",
+      "options": [
+        "Strand",
+        "Bos",
+        "Stad",
+        "Bank"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 0,
+      "bonus": 0
+    },
+    {
+      "id": "all-types-20",
+      "round": "Samen spelen",
+      "title": "Kies wat de meeste spelers gaan kiezen. (Meerderheid)",
+      "type": "majority",
+      "options": [
+        "Pizza",
+        "Pasta",
+        "Sushi"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "all-types-21",
+      "round": "Samen spelen",
+      "title": "Kies wat de minste spelers gaan kiezen. (Minderheid)",
+      "type": "minority",
+      "options": [
+        "Zon",
+        "Maan",
+        "Ster"
+      ],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 0
+    },
+    {
+      "id": "all-types-22",
+      "round": "Samen spelen",
+      "title": "Welk woord past bij jouw ideale vakantie? (Woordwolk)",
+      "type": "word",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 0,
+      "bonus": 0
+    },
+    {
+      "id": "all-types-23",
+      "round": "Samen spelen",
+      "title": "Noem een zoogdier dat in zee leeft. (Open antwoord — handmatig)",
+      "type": "text",
+      "options": [],
+      "correct": 0,
+      "seconds": 30,
+      "base": 500,
+      "bonus": 0,
+      "manual": true
+    }
+  ]
+}

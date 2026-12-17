@@ -1,0 +1,40 @@
+PETORIAN PARTY STUDIO - WINDOWS PORTABLE
+
+Geen Node.js-installatie, npm, account of beheerdersrechten nodig.
+Dit pakket is voor Windows x64. Alles draait lokaal op de quizlaptop.
+
+STARTEN
+1. Rechtsklik op de ZIP en kies Alles uitpakken.
+2. Bewaar de map op een plek waar je mag schrijven, bijvoorbeeld Documenten.
+3. Dubbelklik op Start Petorian.cmd.
+4. De browser opent automatisch zodra de server gereed is.
+   Laat het Petorian-venster open tijdens de quiz.
+
+TELEFOONS EN PODIUM
+Laptop en telefoons moeten hetzelfde wifi-netwerk gebruiken.
+Als Windows netwerktoegang vraagt, sta toegang op je privénetwerk toe.
+Kies in Quizmaster het juiste wifi-adres en gebruik de QR-code.
+Open de stage op je presentatiescherm en activeer die eenmaal voor geluid.
+Voor lokale vragen en finale is geen internet nodig; externe video wel.
+
+AFSLUITEN
+Druk op ENTER in het Petorian-venster. De sessie wordt opgeslagen en de
+server sluit af. Bij de volgende start wordt de sessie hersteld.
+Sluit bij voorkeur op deze manier af, zodat de laatste wijzigingen bewaard zijn.
+
+JE QUIZZEN
+De voorbeeldquiz is inbegrepen. Maak eigen quizzen in Studio of importeer
+een .pquiz-bestand. Exporteer bestaande quizzen vanuit je andere installatie
+en importeer ze hier; een .pquiz neemt lokale media mee.
+Je eigen quizzen, media, resultaten en sessies staan onder data in deze map.
+Bewaar voor een back-up de volledige map nadat je veilig hebt afgesloten.
+De meegeleverde ZIP bevat geen spelersgegevens of sessies van de maker.
+
+ALS STARTEN NIET LUKT
+Controleer of je de ZIP hebt uitgepakt en of je geen tweede exemplaar draait.
+Is poort 3000 bezet? Sluit het andere exemplaar of wijzig port in config.json.
+Het startvenster toont de concrete foutmelding.
+
+Het programma is een portable webapp: de server en runtime zijn inbegrepen;
+de bediening opent in je bestaande browser. Er hoeft niets geïnstalleerd te worden.
+Runtime- en bibliotheeklicenties zijn in dit pakket opgenomen.

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+_site/
+release/
+.tools/
+.env
+.env.*
+!.env.example
+*.log
+data/sessions/
+data/results/
+data/media/*
+!data/media/e110aa00-1e34-4cf5-9498-8024af60c60[1-7].*
+!data/media/DEMO_MEDIA.md
+data/quizzes/*
+!data/quizzes/demo.json
+!data/quizzes/e110aa00-1e34-4cf5-9498-8024af60c644.json

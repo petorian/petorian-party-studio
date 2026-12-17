@@ -1,0 +1,39 @@
+/* Spelersprofiel: uitsluitend de registratie, geen wijzigingen aan de controller. */
+body.player-shell:has(.profile-entry){height:auto;overflow:auto;min-height:100dvh}
+.player-shell main.player:has(.profile-entry){overflow:visible;flex:none;padding-top:0}
+.player-shell .profile-entry{margin:0 auto;padding:20px 0 16px;text-align:center;max-width:400px;overflow:visible}
+.profile-entry .entry-kicker{color:var(--accent);font-size:11px}
+.player-shell .profile-entry h1{font-size:clamp(20px,5.7vw,27px);line-height:1.2;letter-spacing:-.025em;margin:10px 0;overflow-wrap:anywhere}
+.profile-status{color:var(--player-good);font-size:13px;margin:0}
+.profile-hero{position:relative;display:flex;align-items:center;flex-direction:column;gap:8px;margin:22px 0 18px}
+.profile-avatar{position:relative;display:grid;place-items:center;width:108px;height:108px;font-size:58px;background:#a78bfa18;border:2px solid var(--accent);border-radius:50%;box-shadow:0 0 0 9px #a78bfa09;margin:8px 0 12px;animation:profile-arrive .25s ease-out}
+.profile-avatar:before{content:'✦';position:absolute;left:-32px;top:2px;font-size:30px;color:#fdc66a;transform:rotate(-12deg)}
+.profile-avatar:after{content:'✦';position:absolute;right:-28px;bottom:2px;font-size:24px;color:#69e5ae;transform:rotate(12deg)}
+#profile-name{font-size:21px;max-width:100%;overflow-wrap:anywhere;line-height:1.2}
+.profile-hero>span{font-size:10px;color:var(--muted)}
+.profile-entry form{text-align:left}
+.profile-entry .entry-label{font-size:13px;color:var(--muted)}
+.player-shell .profile-entry #player-name{display:block;width:100%;font-size:16px;min-height:42px;margin:6px 0 14px;padding:10px 14px;background:transparent;border:1px solid var(--line);border-radius:24px}
+.profile-chooser-heading{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:650;margin-bottom:10px}
+.profile-entry button{touch-action:manipulation}
+.profile-entry #random-avatar,.profile-entry #all-avatars{background:transparent;border:0;color:var(--muted);font-size:12px;padding:6px 0;min-height:32px}
+.profile-quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.profile-entry .profile-choice{display:grid;place-items:center;min-width:0;height:48px;padding:0;border:1px solid var(--line);border-radius:12px;background:#281e37;font-size:26px;transition:background .15s,transform .15s}
+.profile-entry .profile-choice[aria-pressed=true]{border-color:#c4a8ff;background:#49345f;box-shadow:inset 0 0 0 1px #c4a8ff}
+.profile-choice:active{transform:scale(.94)}
+.profile-entry #all-avatars{display:block;margin:10px auto 6px;min-height:34px}
+.profile-entry .entry-error:empty{display:none}
+.profile-entry .entry-error{margin:6px 0 10px}
+.player-shell .profile-entry .entry-submit{min-height:52px;font-size:16px;font-weight:750;border-radius:13px;margin:4px 0 0}
+.profile-entry .entry-note{text-align:center;margin:12px 0 0;font-size:12px;line-height:1.5}
+.profile-unavailable .profile-status{color:var(--muted)}
+.profile-entry dialog{width:min(420px,calc(100vw - 24px));max-height:80dvh;padding:16px;border:1px solid var(--line);border-radius:20px;background:#1e162b;color:#fff;overflow:auto}
+.profile-entry dialog::backdrop{background:#0b0715bb;backdrop-filter:blur(4px)}
+.profile-dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.profile-dialog-heading h2{font-size:18px;margin:0}
+.profile-dialog-heading button{padding:8px 12px;background:#302343;border:0;border-radius:10px;color:#fff}
+.profile-all{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+@keyframes profile-arrive{from{transform:scale(.9);opacity:.5}to{transform:scale(1);opacity:1}}
+@media(max-height:740px){.player-shell .profile-entry{padding-top:12px}.profile-hero{margin:12px 0}.profile-avatar{width:80px;height:80px;font-size:45px;margin:4px 0 7px}.profile-hero{gap:5px}.profile-entry #all-avatars{margin:4px auto}.profile-entry .entry-note{margin-top:8px}}
+@media(max-height:600px){.profile-avatar{width:62px;height:62px;font-size:36px;margin-bottom:5px}.profile-hero{margin:10px 0;gap:4px}.profile-hero>span{display:none}.profile-entry .profile-choice{height:42px;font-size:24px}.profile-entry .entry-submit{min-height:46px}.profile-entry .entry-note{font-size:11px}.profile-chooser-heading{margin-bottom:5px}.player-shell .profile-entry #player-name{margin-bottom:8px}.player-shell .profile-entry h1{margin:6px 0}}
+@media(prefers-reduced-motion:reduce){.profile-avatar{animation:none}.profile-entry .profile-choice{transition:none}}

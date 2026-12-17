@@ -1,0 +1,38 @@
+# Petorian Party Studio
+
+Voor quizmakers die thuis, in een vereniging of op een evenement een eigen quizavond willen organiseren. Bouw een quiz in Studio, bedien het spel als quizmaster en laat spelers deelnemen via hun telefoon op hetzelfde netwerk. Een apart podiumscherm toont de vragen, uitslagen en Grand Finale.
+
+[Projectsite](https://petorian.github.io/petorian-party-studio/) · [Browserdemo](https://petorian.github.io/petorian-party-studio/demo/) · [Handleiding](https://petorian.github.io/petorian-party-studio/docs/)
+
+De publieke links horen bij de voorgestelde GitHub Pages-locatie en worden actief na publicatie.
+
+## Lokaal draaien
+
+Installeer Node.js 24 of hoger. Voer vanuit de projectmap uit:
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Open [Petorian Party Studio](http://localhost:3000). Kies een voorbeeldquiz via **Quizmaster**, open de lobby en laat spelers de QR-code scannen. Open **Presentatiescherm** voor het podium.
+
+`npm test` draait de regressietests. Met `npm run test:load` en `npm run test:load:types` test je de lokale server met gesimuleerde spelers. Op Windows kun je het portable pakket bouwen met `node scripts/package-windows.mjs`.
+
+## Site en demo
+
+`npm run build:site` gebruikt de bestaande TypeScript-build en schrijft de statische site naar `_site`. Serveer die map via HTTP. De site gebruikt relatieve assetpaden en kan onder een repositorypad worden geopend. De workflow voor GitHub Pages start handmatig.
+
+De demo laat je de lobby openen, meerkeuze en volgordevragen insturen, antwoorden onthullen en de eindstand bekijken. De twee medespelers en spelbediening zijn lokaal gesimuleerd. De demo hergebruikt de antwoordbediening en beoordeling van het project. De zelfstandige Node.js-app biedt onder meer echte deelnemers, vraagmedia, quizbestanden en een aparte stage.
+
+- [Architectuur](ARCHITECTURE.md)
+- [Quizbestanden uitwisselen](docs/pquiz-format.md)
+- [Herkomst voorbeeldmedia](data/media/DEMO_MEDIA.md)
+- [Licenties van dependencies en assets](docs/dependencies.md)
+- [Publicatiecontrole](docs/publication.md)
+
+## Licentie
+
+De broncode is beschikbaar onder de [PolyForm Noncommercial License 1.0.0](LICENSE) voor niet-commercieel gebruik. De afzonderlijke licenties van meegeleverde assets en dependencies blijven gelden.
+

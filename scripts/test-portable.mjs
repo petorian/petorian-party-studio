@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,readdir,rm,access} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve,relative,isAbsolute} from 'node:path';
+import {spawn,spawnSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {io} from 'socket.io-client';
+const zip=resolve(process.argv[2]??'release/Petorian-Party-Studio-0.3.0-windows-x64.zip');
+await access(zip+'.sha256');
+const temp=await mkdtemp(join(tmpdir(),'petorian-portable-test-')),root=join(temp,'Petorian Party Studio'),port=3019,base=`http://127.0.0.1:${port}`;
+let launcher,exited;const sockets=[];
+const env={...process.env};for(const key of Object.keys(env))if(['PATH','NODE_PATH','NODE_OPTIONS'].includes(key.toUpperCase()))delete env[key];env.Path=join(process.env.SystemRoot,'System32');env.PORT=String(port);env.PPS_NO_BROWSER='1';
+async function start(){let log='';launcher=spawn(join(root,'runtime','node.exe'),[join(root,'launcher.cjs')],{cwd:temp,env,windowsHide:true,stdio:['pipe','pipe','pipe']});exited=new Promise(r=>launcher.once('exit',r));const ready=new Promise((yes,no)=>{const timer=setTimeout(()=>no(Error('Starttimeout: '+log)),15000);const receive=data=>{log+=data;if(log.includes(`Petorian Party Studio: http://localhost:${port}`)){clearTimeout(timer);yes();}};launcher.stdout.on('data',receive);launcher.stderr.on('data',receive);launcher.once('error',no);launcher.once('exit',code=>{clearTimeout(timer);no(Error('Startfout '+code+': '+log));});});await ready;}
+async function stop(){sockets.splice(0).forEach(s=>s.disconnect());launcher.stdin.write('\n');const code=await Promise.race([exited,new Promise((_,no)=>setTimeout(()=>no(Error('Veilig afsluiten duurde te lang')),8000))]);assert.equal(code,0);launcher=undefined;}
+async function connect(role,token){const s=io(base,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((yes,no)=>{s.once('state:sync',yes);s.once('connect_error',no);});return s;}
+try{
+ const extraction=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:PPS_ZIP,$env:PPS_EXTRACT)"],{env:{...process.env,PPS_ZIP:zip,PPS_EXTRACT:temp},windowsHide:true,encoding:'utf8'});assert.equal(extraction.status,0,extraction.stderr);
+ assert.deepEqual(await readdir(join(root,'data')),['quizzes']);assert.ok((await readFile(join(root,'runtime','LICENSE.txt'),'utf8')).includes('Node.js'));
+ assert.equal(await access(join(root,'node_modules','typescript')).then(()=>true,()=>false),false);
+ await start();
+ for(const path of ['/','/studio','/host','/play','/stage','/assets/finale.js','/assets/audio/finale-victory.wav'])assert.equal((await fetch(base+path)).status,200,path);
+ const quizzes=await(await fetch(base+'/api/quizzes')).json();assert.equal(quizzes.length,1);assert.equal(quizzes[0].id,'demo');
+ const original=await(await fetch(base+'/api/quizzes/demo')).json(),quiz={...original,id:randomUUID(),title:'Portabletest',questions:[{...original.questions[0],seconds:60}]};
+ assert.equal((await fetch(base+'/api/quizzes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(quiz)})).status,200);
+ assert.equal((await fetch(base+'/api/quizzes/'+quiz.id+'/use',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({openLobby:true})})).status,200);
+ const token=(await(await fetch(base+'/api/host-session',{method:'POST'})).json()).token,host=await connect('host',token),player=await connect('player');
+ const joined=await player.timeout(3000).emitWithAck('player:join',{name:'Portable speler',avatar:'a02'});assert.equal(joined.ok,true);
+ for(const action of ['preview','start'])assert.equal((await host.timeout(3000).emitWithAck('host:command',{id:randomUUID(),action})).ok,true);
+ assert.equal((await player.timeout(3000).emitWithAck('player:answer',{id:randomUUID(),session:joined.state.session,round:joined.state.round,value:quiz.questions[0].correct})).ok,true);
+ await stop();
+ const checkpoint=JSON.parse(await readFile(join(root,'data','sessions','current.json'),'utf8'));assert.equal(checkpoint.players[0].name,'Portable speler');assert.ok(checkpoint.players[0].score>=500);
+ await start();const returning=await connect('player');const restored=await returning.timeout(3000).emitWithAck('player:reconnect',{id:joined.player.id,token:joined.token});assert.equal(restored.ok,true);assert.equal(restored.player.id,joined.player.id);await stop();
+ console.log('Portable ZIP geslaagd: geïsoleerd uitpakken, gebundelde runtime zonder Node/npm in PATH, pagina’s/audio, quizopslag, WebSocket-deelname, antwoord/scoring, Enter-afsluiting en sessieherstel.');
+}finally{
+ sockets.forEach(s=>s.disconnect());if(launcher){launcher.stdin.write('\n');await Promise.race([exited,new Promise(r=>setTimeout(r,6000))]);if(launcher.exitCode===null)spawnSync('taskkill.exe',['/PID',String(launcher.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});}
+ const location=relative(tmpdir(),temp);if(!isAbsolute(location)&&!location.startsWith('..')&&location.startsWith('petorian-portable-test-'))await rm(temp,{recursive:true,force:true});
+}

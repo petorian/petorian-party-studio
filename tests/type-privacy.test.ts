@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {io,type Socket} from 'socket.io-client';
+import {Engine} from '../src/server/engine.js';
+import {starterQuiz} from '../src/server/starter-quiz.js';
+import {QuestionSchema} from '../src/shared/contracts.js';
+import {createApp} from '../src/server/app.js';
+test('handmatige tekst blijft privé tot onthulling; tussenbeoordeling ververst alleen de host',async()=>{
+ const engine=new Engine({...starterQuiz,questions:[QuestionSchema.parse({...starterQuiz.questions[0],type:'text',options:[],manual:true})]}),server=createApp({engine,saveHistory:false});await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));const url=`http://127.0.0.1:${(server.address() as {port:number}).port}`,sockets:Socket[]=[];
+ const connect=async(role:string)=>{const token=role==='host'?(await(await fetch(url+'/api/host-session',{method:'POST'})).json() as {token:string}).token:undefined;const s=io(url,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise<void>((r,j)=>{s.once('state:sync',()=>r());s.once('connect_error',j);});return s;};
+ const emit=(s:Socket,event:string,payload:unknown)=>s.timeout(3000).emitWithAck(event,payload);
+ try{const host=await connect('host'),a=await connect('player'),b=await connect('player'),stage=await connect('stage');const one=await emit(a,'player:join',{name:'A',avatar:'a02'}),two=await emit(b,'player:join',{name:'B',avatar:'a95'});const states:any[]=[],other:any[]=[];stage.on('state:sync',s=>states.push(s));b.on('player:feedback',f=>other.push(f));const cmd=(action:string,extra={})=>emit(host,'host:command',{id:randomUUID(),action,...extra});await cmd('preview');await cmd('start');const answer=(value:string)=>({id:randomUUID(),session:engine.session,round:engine.round,value});await emit(a,'player:answer',answer('Utrecht geheim'));await emit(b,'player:answer',answer('Leiden'));await new Promise(r=>setTimeout(r,60));assert.equal(engine.phase,'QUESTION_LOCKED');assert.ok(states.every(s=>!JSON.stringify(s).includes('Utrecht geheim')));assert.ok(other.every(f=>!JSON.stringify(f).includes('Utrecht geheim')));const count=states.length;await cmd('judge',{player:one.player.id,correct:true});await new Promise(r=>setTimeout(r,20));assert.equal(states.length,count);assert.equal(engine.players.get(one.player.id)?.score,0);await cmd('judge',{player:two.player.id,correct:true});await new Promise(r=>setTimeout(r,20));assert.equal(engine.phase,'ANSWER_REVEAL');assert.ok(states.at(-1).stageData.result.entries.some((e:any)=>e.label==='Utrecht geheim'));assert.ok(engine.players.get(one.player.id)!.score>0);
+ }finally{sockets.forEach(s=>s.disconnect());await new Promise<void>(r=>server.close(()=>r()));}
+});
+test('vijftig gelijktijdige aanmeldingen leveren één gebundelde podiumupdate',async()=>{
+ const engine=new Engine(starterQuiz),server=createApp({engine,saveHistory:false});await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));const stage=io(`http://127.0.0.1:${(server.address() as {port:number}).port}`,{auth:{role:'stage'},transports:['websocket'],reconnection:false});try{await new Promise<void>((r,j)=>{stage.once('state:sync',()=>r());stage.once('connect_error',j);});let updates=0;stage.on('state:sync',()=>updates++);const state=await new Promise<any>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Lobbyupdate ontbreekt')),2000);stage.once('state:sync',s=>{clearTimeout(timer);resolve(s);});for(let i=0;i<50;i++)engine.join('P'+i,'star');});assert.equal(state.players.length,50);assert.equal(updates,1);}finally{stage.disconnect();await new Promise<void>(r=>server.close(()=>r()));}
+});
