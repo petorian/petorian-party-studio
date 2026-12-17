@@ -18,6 +18,8 @@ for(const name of ['index.html','demo/index.html','docs/index.html']){
   await writeFile('_site/'+name,html);
 }
 for(const name of ['site.css','demo/demo.js','social-preview.png'])await cp('site/'+name,'_site/'+name);
+await mkdir('_site/screenshots',{recursive:true});
+for(const name of ['studio.jpg','quizmaster.jpg','stage.jpg'])await cp('site/screenshots/'+name,'_site/screenshots/'+name);
 await cp('public/question-ui.js','_site/demo/shared/question-ui.js');
 await cp('dist/server/answer-mechanisms.js','_site/demo/shared/answer-mechanisms.js');
 await cp('LICENSE','_site/LICENSE');

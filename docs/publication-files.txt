@@ -54,6 +54,9 @@ site/demo/demo.js
 site/demo/index.html
 site/docs/index.html
 site/index.html
+site/screenshots/quizmaster.jpg
+site/screenshots/stage.jpg
+site/screenshots/studio.jpg
 site/site.css
 site/social-preview.png
 src/server/answer-mechanisms.ts
