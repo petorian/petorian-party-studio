@@ -53,7 +53,10 @@ scripts/test-portable.mjs
 site/demo/demo.js
 site/demo/index.html
 site/docs/index.html
+site/home.css
 site/index.html
+site/screenshots/finale.jpg
+site/screenshots/player.jpg
 site/screenshots/quizmaster.jpg
 site/screenshots/stage.jpg
 site/screenshots/studio.jpg
