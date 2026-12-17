@@ -3,19 +3,27 @@ import {mkdtemp,readFile,readdir,rm,access} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,relative,isAbsolute} from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
+import {createServer} from 'node:net';
 import {randomUUID} from 'node:crypto';
+import {createHash} from 'node:crypto';
 import {io} from 'socket.io-client';
 const zip=resolve(process.argv[2]??'release/Petorian-Party-Studio-0.3.0-windows-x64.zip');
 await access(zip+'.sha256');
-const temp=await mkdtemp(join(tmpdir(),'petorian-portable-test-')),root=join(temp,'Petorian Party Studio'),port=3019,base=`http://127.0.0.1:${port}`;
+assert.equal(createHash('sha256').update(await readFile(zip)).digest('hex'),(await readFile(zip+'.sha256','utf8')).split(/\s/)[0]);
+const portProbe=createServer();
+const port=await new Promise((resolve,reject)=>{
+ portProbe.once('error',reject);portProbe.listen(0,'127.0.0.1',()=>{const {port}=portProbe.address();portProbe.close(error=>error?reject(error):resolve(port));});
+});
+const temp=await mkdtemp(join(tmpdir(),'petorian-portable-test-')),root=join(temp,'Petorian Party Studio'),base=`http://127.0.0.1:${port}`;
 let launcher,exited;const sockets=[];
 const env={...process.env};for(const key of Object.keys(env))if(['PATH','NODE_PATH','NODE_OPTIONS'].includes(key.toUpperCase()))delete env[key];env.Path=join(process.env.SystemRoot,'System32');env.PORT=String(port);env.PPS_NO_BROWSER='1';
-async function start(){let log='';launcher=spawn(join(root,'runtime','node.exe'),[join(root,'launcher.cjs')],{cwd:temp,env,windowsHide:true,stdio:['pipe','pipe','pipe']});exited=new Promise(r=>launcher.once('exit',r));const ready=new Promise((yes,no)=>{const timer=setTimeout(()=>no(Error('Starttimeout: '+log)),15000);const receive=data=>{log+=data;if(log.includes(`Petorian Party Studio: http://localhost:${port}`)){clearTimeout(timer);yes();}};launcher.stdout.on('data',receive);launcher.stderr.on('data',receive);launcher.once('error',no);launcher.once('exit',code=>{clearTimeout(timer);no(Error('Startfout '+code+': '+log));});});await ready;}
+async function start(){let log='';launcher=spawn(join(env.Path,'cmd.exe'),['/d','/s','/c','""Start Petorian.cmd""'],{cwd:root,env,windowsHide:true,windowsVerbatimArguments:true,stdio:['pipe','pipe','pipe']});exited=new Promise(r=>launcher.once('exit',r));const ready=new Promise((yes,no)=>{const timer=setTimeout(()=>no(Error('Starttimeout: '+log)),15000);const receive=data=>{log+=data;if(log.includes(`Petorian Party Studio: http://localhost:${port}`)){clearTimeout(timer);yes();}};launcher.stdout.on('data',receive);launcher.stderr.on('data',receive);launcher.once('error',no);launcher.once('exit',code=>{clearTimeout(timer);no(Error('Startfout '+code+': '+log));});});await ready;}
 async function stop(){sockets.splice(0).forEach(s=>s.disconnect());launcher.stdin.write('\n');const code=await Promise.race([exited,new Promise((_,no)=>setTimeout(()=>no(Error('Veilig afsluiten duurde te lang')),8000))]);assert.equal(code,0);launcher=undefined;}
 async function connect(role,token){const s=io(base,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((yes,no)=>{s.once('state:sync',yes);s.once('connect_error',no);});return s;}
 try{
  const extraction=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:PPS_ZIP,$env:PPS_EXTRACT)"],{env:{...process.env,PPS_ZIP:zip,PPS_EXTRACT:temp},windowsHide:true,encoding:'utf8'});assert.equal(extraction.status,0,extraction.stderr);
  assert.deepEqual(await readdir(join(root,'data')),['quizzes']);assert.ok((await readFile(join(root,'runtime','LICENSE.txt'),'utf8')).includes('Node.js'));
+ assert.ok((await readFile(join(root,'LICENSE'),'utf8')).includes('PolyForm Noncommercial License 1.0.0'));
  assert.equal(await access(join(root,'node_modules','typescript')).then(()=>true,()=>false),false);
  await start();
  for(const path of ['/','/studio','/host','/play','/stage','/assets/finale.js','/assets/audio/finale-victory.wav'])assert.equal((await fetch(base+path)).status,200,path);

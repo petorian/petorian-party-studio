@@ -12,6 +12,7 @@ for(const name of ['index.html','demo/index.html','docs/index.html']){
   const title=name==='index.html'?'Petorian Party Studio':page==='demo/'?'Quizdemo | Petorian Party Studio':'Handleiding | Petorian Party Studio';
   const meta=`<link rel="icon" href="${icon}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:image" content="${base}social-preview.png"><meta property="og:image:alt" content="Petorian Party Studio met de drie quizrollen"><meta name="twitter:card" content="summary_large_image">`;
   const html=(await readFile('site/'+name,'utf8')).replaceAll('__REPO_URL__','https://github.com/'+repo)
+    .replaceAll('__WINDOWS_DOWNLOAD__','https://github.com/'+repo+'/releases/download/v0.3.0/Petorian-Party-Studio-0.3.0-windows-x64.zip')
     .replace('<!-- metadata -->',meta)
     .replace('</footer>',` <a rel="license" href="${license}">Licentie</a></footer>`);
   await mkdir('_site/'+page,{recursive:true});

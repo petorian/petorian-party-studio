@@ -12,7 +12,7 @@ const staging=await mkdtemp(join(workspace,'.tools','portable-build-')),root=joi
 const zip=join(workspace,'release',`Petorian-Party-Studio-${pkg.version}-windows-${process.arch}.zip`);
 try{
  await mkdir(join(root,'runtime'),{recursive:true});
- for(const name of ['dist','public','package.json','package-lock.json','config.json'])await cp(join(workspace,name),join(root,name),{recursive:true});
+ for(const name of ['dist','public','package.json','package-lock.json','config.json','LICENSE'])await cp(join(workspace,name),join(root,name),{recursive:true});
  for(const name of ['launcher.cjs','Start Petorian.cmd','LEESMIJ.txt'])await cp(join(workspace,'packaging',name),join(root,name));
  await cp(process.execPath,join(root,'runtime','node.exe'));
  let license;try{license=await readFile(join(dirname(process.execPath),'LICENSE'),'utf8');}catch{const response=await fetch(`https://raw.githubusercontent.com/nodejs/node/${process.version}/LICENSE`);if(!response.ok)throw Error('Node-licentie kon niet worden opgehaald.');license=await response.text();}
