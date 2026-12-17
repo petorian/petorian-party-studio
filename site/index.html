@@ -46,16 +46,22 @@
       </div>
     </section>
     <section class="show-types" aria-labelledby="types-title">
-      <h2 id="types-title">Van muziekquiz<br>tot buzzerbattle.</h2>
+      <div class="show-type-heading">
+        <h2 id="types-title">Van muziekquiz<br>tot buzzerbattle.</h2>
+        <p>Probeer alle <strong>__QUESTION_TYPE_COUNT__ vraagtypes</strong> met een voorbeeldvraag.</p>
+      </div>
       <div class="show-type-list">
-        <p><span aria-hidden="true">ϟ</span><strong>Buzzer</strong><small>Wie drukt als eerste?</small></p>
-        <p><span aria-hidden="true">▦</span><strong>Pixel Reveal</strong><small>Raad wat er tevoorschijn komt.</small></p>
-        <p><span aria-hidden="true">♫</span><strong>Muziekquiz</strong><small>Herken het fragment.</small></p>
+        <a href="#vraagtypes" data-feature="buzzer"><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m8 24 11-2m0-14 8 7m57 9-11-2m0-14-8 7"/><path fill="currentColor" d="M25 29h46l7 10H18z"/><path fill="#fff5df" stroke="currentColor" stroke-width="2" d="M32 29v-7a16 16 0 0 1 32 0v7z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M40 22a8 8 0 0 1 8-8"/></svg><strong>Buzzer</strong></a>
+        <a href="#vraagtypes" data-feature="pixel"><svg viewBox="0 0 96 48" aria-hidden="true"><path fill="currentColor" d="M16 9h12v12H16zm14 14h12v12H30zm14-14h12v12H44zm0 14h12v12H44zm14 0h12v12H58zm14-14h12v12H72z"/><path fill="#d5fff3" d="M30 9h12v12H30zm28 0h12v12H58zm14 14h12v12H72z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M12 37v6h7m66 0h6v-6"/></svg><strong>Pixel Reveal</strong></a>
+        <a href="#vraagtypes" data-feature="music"><svg viewBox="0 0 96 48" aria-hidden="true"><circle cx="47" cy="24" r="20" fill="currentColor"/><circle cx="47" cy="24" r="6" fill="#e1d3ff"/><circle cx="47" cy="24" r="13" fill="none" stroke="#e1d3ff" stroke-width="1" stroke-dasharray="31 52"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 21v6m7-13v20m63-20v20m7-13v6"/></svg><strong>Muziekquiz</strong></a>
       </div>
       <figure class="show-studio">
         <a href="./screenshots/studio.jpg"><img src="./screenshots/studio.jpg" width="1440" height="900" loading="lazy" alt="Studio bewerkt een Pixel Reveal-vraag met een foto, preview en instellingen"></a>
         <figcaption>In Studio maak en test je de vragen voor je eigen spelavond.</figcaption>
       </figure>
+      <div class="question-gallery" id="vraagtypes">
+        <noscript>Schakel JavaScript in om de interactieve voorbeelden te proberen.</noscript>
+      </div>
     </section>
     <section class="show-finale" aria-labelledby="finale-title">
       <div>
@@ -64,7 +70,17 @@
       </div>
       <a href="./screenshots/finale.jpg"><img src="./screenshots/finale.jpg" width="1280" height="720" loading="lazy" alt="Grand Finale met drie fictieve spelers op een gouden, zilveren en bronzen podium"></a>
     </section>
+    <section class="show-steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Zo speel je thuis</h2>
+      <ol>
+        <li><strong>Maak je quiz</strong><span>Voeg in Studio vragen, rondes en media toe.</span></li>
+        <li><strong>Open het podium</strong><span>Open de lobby in Quizmaster en zet het presentatiescherm op de tv.</span></li>
+        <li><strong>Scan de QR-code</strong><span>Iedereen doet mee op een eigen telefoon via hetzelfde netwerk.</span></li>
+      </ol>
+      <a href="./docs/">Bekijk de handleiding ↗</a>
+    </section>
   </main>
   <footer><span>Petorian Party Studio</span><a href="./docs/">Handleiding</a><a href="__REPO_URL__">GitHub</a></footer>
+  <script type="module" src="./gallery/gallery.js"></script>
 </body>
 </html>

@@ -48,12 +48,14 @@ public/studio.css
 public/studio.js
 public/style.css
 scripts/build-site.mjs
+scripts/build-question-gallery.mjs
 scripts/package-windows.mjs
 scripts/test-portable.mjs
 site/demo/demo.js
 site/demo/index.html
 site/docs/index.html
 site/home.css
+site/gallery/gallery.js
 site/index.html
 site/screenshots/finale.jpg
 site/screenshots/player.jpg
