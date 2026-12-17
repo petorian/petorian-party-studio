@@ -1,4 +1,4 @@
-PETORIAN PARTY STUDIO - WINDOWS PORTABLE
+PARTY STUDIO - WINDOWS PORTABLE
 
 Geen Node.js-installatie, npm, account of beheerdersrechten nodig.
 Dit pakket is voor Windows x64. Alles draait lokaal op de quizlaptop.
@@ -6,9 +6,9 @@ Dit pakket is voor Windows x64. Alles draait lokaal op de quizlaptop.
 STARTEN
 1. Rechtsklik op de ZIP en kies Alles uitpakken.
 2. Bewaar de map op een plek waar je mag schrijven, bijvoorbeeld Documenten.
-3. Dubbelklik op Start Petorian.cmd.
+3. Dubbelklik op Start Party Studio.cmd.
 4. De browser opent automatisch zodra de server gereed is.
-   Laat het Petorian-venster open tijdens de quiz.
+   Laat het Party Studio-venster open tijdens de quiz.
 
 TELEFOONS EN PODIUM
 Laptop en telefoons moeten hetzelfde wifi-netwerk gebruiken.
@@ -18,7 +18,7 @@ Open de stage op je presentatiescherm en activeer die eenmaal voor geluid.
 Voor lokale vragen en finale is geen internet nodig; externe video wel.
 
 AFSLUITEN
-Druk op ENTER in het Petorian-venster. De sessie wordt opgeslagen en de
+Druk op ENTER in het Party Studio-venster. De sessie wordt opgeslagen en de
 server sluit af. Bij de volgende start wordt de sessie hersteld.
 Sluit bij voorkeur op deze manier af, zodat de laatste wijzigingen bewaard zijn.
 

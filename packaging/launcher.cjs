@@ -6,7 +6,7 @@ const root=__dirname;
 let port;
 try{port=Number(process.env.PORT??JSON.parse(readFileSync(path.join(root,'config.json'),'utf8')).port);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Ongeldige poort');}
 catch(error){console.error('Controleer config.json: '+error.message);process.exit(1);}
-console.log('\nPetorian Party Studio\nLaat dit venster open tijdens het spelen.\n');
+console.log('\nParty Studio\nLaat dit venster open tijdens het spelen.\n');
 const child=fork(path.join(root,'dist','server','index.js'),[],{cwd:root,execPath:process.execPath,env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','pipe','ipc'],windowsHide:true});
 let ready=false,stopping=false,buffer='';
 const input=readline.createInterface({input:process.stdin,output:process.stdout});

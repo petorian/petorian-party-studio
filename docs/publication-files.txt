@@ -23,7 +23,7 @@ docs/source-allowlist.json
 package-lock.json
 package.json
 packaging/LEESMIJ.txt
-packaging/Start Petorian.cmd
+packaging/Start Party Studio.cmd
 packaging/launcher.cjs
 public/app.js
 public/audio/finale-drum.wav

@@ -8,7 +8,7 @@ De publieke links horen bij de voorgestelde GitHub Pages-locatie en worden actie
 
 ## Lokaal draaien
 
-Voor Windows x64 kun je het [portable pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Petorian.cmd**. De browser opent automatisch. Node.js is inbegrepen.
+Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.
 
 ### Vanuit de broncode
 
