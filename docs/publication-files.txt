@@ -49,6 +49,7 @@ public/studio.js
 public/style.css
 scripts/build-site.mjs
 scripts/build-question-gallery.mjs
+scripts/build-stage-demo.mjs
 scripts/package-windows.mjs
 scripts/test-portable.mjs
 site/demo/demo.js
@@ -57,6 +58,9 @@ site/docs/index.html
 site/home.css
 site/gallery/gallery.js
 site/index.html
+site/podium/index.html
+site/podium/launch.js
+site/podium/preview.js
 site/screenshots/finale.jpg
 site/screenshots/player.jpg
 site/screenshots/quizmaster.jpg

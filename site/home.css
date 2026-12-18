@@ -104,6 +104,8 @@
 .show-studio figcaption { margin-top: 8px; color: var(--muted); }
 .show-finale { display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); gap: 24px; align-items: center; background: #31213c; border-left: 6px solid var(--show-gold); padding: clamp(16px, 4vw, 48px); }
 .show-finale h2 { color: var(--show-gold); }
+.show-podium-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#podium-preview iframe { width: 100%; aspect-ratio: 16/10; min-height: 340px; display: block; border: 1px solid #a48cb7; }
 .show-home footer { flex-wrap: wrap; justify-content: flex-start; }
 .show-home footer span { margin-right: auto; }
 .question-gallery { grid-column: 1/-1; min-width: 0; scroll-margin-top: 16px; }

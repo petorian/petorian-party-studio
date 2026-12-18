@@ -1,5 +1,6 @@
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {questionTypeCount} from './build-question-gallery.mjs';
+import './build-stage-demo.mjs';
 const repo=process.env.GITHUB_REPOSITORY||'petorian/petorian-party-studio';
 if(!/^[a-z\d][a-z\d-]*\/[a-z\d_.-]+$/i.test(repo))throw Error('Ongeldige GitHub-repository');
 const [owner,name]=repo.split('/');
