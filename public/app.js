@@ -4,7 +4,7 @@ import {embedPlaybackUrl} from '/assets/media-playback.js?v=navigation-16';
 import {avatars as avatar,avatarCatalog} from '/assets/avatars.js?v=navigation-16';
 import {inputView,bindInputs,formatAnswer,isInput,questionTypes} from '/assets/question-ui.js?v=finale-23';
 import {chooseHostQuiz} from '/assets/host-library.js?v=navigation-16';
-import {renderStage,tickStage,updateStageCounts,resetStage} from '/assets/stage.js?v=finale-24';
+import {renderStage,tickStage,updateStageCounts,resetStage} from '/assets/stage.js?v=finale-25';
 import {openStudio} from '/assets/studio.js?v=navigation-16';
 const $=s=>document.querySelector(s),root=$('#app');
 const studioPreview=new URLSearchParams(location.search).has('studioPreview')&&parent!==window,hostPreview=new URLSearchParams(location.search).has('hostPreview')&&parent!==window;let hostDesk,setupInitial,setupWaiting=new URLSearchParams(location.search).has('setup');
