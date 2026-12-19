@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import { createApp, parsePort } from '../src/server/app.js';
 
 test('poortvalidatie accepteert alleen geldige TCP-poorten', () => {
@@ -17,7 +18,10 @@ test('HTTP-server serveert startpagina en health zonder projectbestanden te onts
     const base = `http://127.0.0.1:${address.port}`;
     const home = await fetch(base);
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /<title>Party Studio<\/title>/);
+    const html = await home.text();
+    assert.match(html, /<title>Party Studio<\/title>/);
+    const {version} = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+    assert.ok(html.includes(`<small class="app-version" title="Appversie">v${version}</small>`));
     assert.equal(home.headers.get('x-powered-by'), null);
     assert.deepEqual(await (await fetch(base + '/health')).json(), { status: 'ok' });
     assert.equal((await fetch(base + '/config.json')).status, 404);

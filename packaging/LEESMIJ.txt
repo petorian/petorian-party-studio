@@ -30,6 +30,22 @@ Je eigen quizzen, media, resultaten en sessies staan onder data in deze map.
 Bewaar voor een back-up de volledige map nadat je veilig hebt afgesloten.
 De meegeleverde ZIP bevat geen spelersgegevens of sessies van de maker.
 
+BIJWERKEN NAAR EEN NIEUW WINDOWS-PAKKET
+1. Druk in het oude startvenster op Enter en wacht tot Party Studio is afgesloten.
+2. Download de nieuwste ZIP en pak deze uit in een nieuwe map. Bewaar de oude map als back-up.
+3. Kopieer je eigen bestanden uit data/quizzes en data/media naar dezelfde mappen
+   in de nieuwe installatie. Maak ontbrekende mappen aan en laat de meegeleverde
+   voorbeeldbestanden staan. Kopieer desgewenst ook data/sessions en data/results
+   voor je opgeslagen spelavond en resultaten.
+4. Start Party Studio vanuit de nieuwe map en controleer je quizzen en media in Studio.
+
+VIA .PQUIZ
+Open vóór het afsluiten Studio > Mijn quizzen. Kies per quiz via het menu
+met drie puntjes Exporteren (.pquiz). Open na de update Mijn quizzen in de
+nieuwe installatie en kies Importeren. Het bestand bevat de quiz en de
+bijbehorende lokale media. Voor die quizzen kun je de handmatige kopie
+overslaan. Opgeslagen spelavonden en resultaten kopieer je apart.
+
 ALS STARTEN NIET LUKT
 Controleer of je de ZIP hebt uitgepakt en of je geen tweede exemplaar draait.
 Is poort 3000 bezet? Sluit het andere exemplaar of wijzig port in config.json.

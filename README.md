@@ -10,6 +10,15 @@ De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstelle
 
 Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.
 
+### Bijwerken naar een nieuw Windows-pakket
+
+**Via `.pquiz`**. Open vóór het afsluiten in je oude installatie **Studio → Mijn quizzen**. Kies per quiz via **⋮** de optie **Exporteren (.pquiz)**. Start de nieuwe installatie en kies daar **Importeren**. De quiz en bijbehorende lokale media verhuizen samen. Je kunt stap 3 voor die quizzen overslaan. Opgeslagen spelavonden en resultaten kopieer je apart.
+
+1. Druk in het oude startvenster op **Enter** en wacht tot Party Studio is afgesloten.
+2. Download het nieuwste ZIP-bestand en pak het uit in een **nieuwe map**. Bewaar de oude map als back-up.
+3. Kopieer je eigen quizzen uit `data/quizzes` en hun uploads uit `data/media` naar dezelfde mappen in de nieuwe installatie. Maak ontbrekende mappen aan. Laat de meegeleverde voorbeeldbestanden staan. Wil je je opgeslagen spelavond en resultaten meenemen? Kopieer ook `data/sessions` en `data/results`.
+4. Start Party Studio vanuit de nieuwe map en controleer in Studio of je quizzen en media beschikbaar zijn.
+
 ### Vanuit de broncode
 
 Installeer Node.js 24 of hoger. Voer vanuit de projectmap uit:
