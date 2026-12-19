@@ -35,6 +35,13 @@ try{
  await writeFile(join(root,'BUILD.json'),JSON.stringify({product:pkg.name,version:pkg.version,platform:'windows',arch:process.arch,node:process.version,builtAt:new Date().toISOString(),includesUserData:false},null,2));
  run('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Compress-Archive -LiteralPath $env:PPS_PACKAGE_ROOT -DestinationPath $env:PPS_PACKAGE_ZIP -CompressionLevel Optimal -Force"],{env:{...process.env,PPS_PACKAGE_ROOT:root,PPS_PACKAGE_ZIP:zip}});
  const bytes=await readFile(zip),hash=createHash('sha256').update(bytes).digest('hex');await writeFile(zip+'.sha256',hash+'  '+zip.split(/[\\/]/).at(-1)+'\n');
+ // Also prepare the stable asset consumed by the existing release publisher.
+ const stableName=`Party-Studio-0.3.0-windows-${process.arch}.zip`;
+ const stableZip=join(workspace,'release',stableName);
+ if(zip!==stableZip){
+  await cp(zip,stableZip);
+  await writeFile(stableZip+'.sha256',hash+'  '+stableName+'\n');
+ }
  console.log(`Pakket: ${zip}\nGrootte: ${(bytes.length/1024/1024).toFixed(1)} MB\nSHA256: ${hash}`);
 }finally{
  const location=relative(workspace,staging);if(!location.startsWith('..')&&!isAbsolute(location)&&location.startsWith('.tools'))await rm(staging,{recursive:true,force:true});
