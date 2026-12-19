@@ -19,6 +19,9 @@ test('quizkeuze/voorbereiding wijzigen geen sessie; expliciete lobby tot volledi
  const waitFor=(socket:Socket,event:string,predicate:(v:any)=>boolean)=>new Promise<void>((resolve,reject)=>{const timeout=setTimeout(()=>{socket.off(event,handler);reject(Error('Update ontbreekt: '+event));},3000);function handler(v:any){if(predicate(v)){clearTimeout(timeout);socket.off(event,handler);resolve();}}socket.on(event,handler);});
  try{
   const token=(await(await fetch(base+'/api/host-session',{method:'POST'})).json() as {token:string}).token,host=await connect('host',token),stage=await connect('stage'),one=await connect('player'),two=await connect('player');const initial=e.session;
+  const diagnostics=await emit(host,'diagnostics:get',{});
+  assert.equal(diagnostics.playerConnections,2);
+  assert.equal(diagnostics.players,0);
   assert.equal((await emit(one,'player:join',{name:'Ada',avatar:'star'})).ok,false);
   for(const path of ['/api/quizzes','/api/quizzes/'+quiz.id])assert.equal((await fetch(base+path)).status,200);assert.equal(e.session,initial);assert.equal(e.lobbyOpen,false);assert.equal(e.quiz.id,starterQuiz.id);
   const lobby=await fetch(base+'/api/quizzes/'+quiz.id+'/use',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({openLobby:true})});assert.equal(lobby.status,200);assert.equal(e.lobbyOpen,true);

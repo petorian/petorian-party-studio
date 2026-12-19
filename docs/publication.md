@@ -4,6 +4,7 @@ Voorgestelde bestemming is de openbare repository `petorian/petorian-party-studi
 
 - [Oorspronkelijke bronselectie](source-allowlist.json) en [volledige publicatielijst](publication-files.txt).
 - De publicatiekopie gebruikt een nieuwe Git-geschiedenis met één initiële commit. De oorspronkelijke werkmap en Git-geschiedenis blijven behouden.
+- De runtimebron van de Windows-release 0.3.1 staat op tag `v0.3.1-source`. De openbare repository bevat ook de site, tests en extra openbare voorbeeldquiz met media. Het Windows-pakket bevat alleen de startquiz.
 - Privéquizzen, uploads, spelresultaten en sessiebestanden, lokale caches, back-ups, distributiearchieven en bestaande Git-metadata zijn buiten de kopie gehouden. Netwerkfixtures gebruiken gereserveerde voorbeeldadressen.
 - Bronbestanden en de gebouwde website kregen een patrooncontrole op sleutels, tokens, inloggegevens, contactgegevens en lokale netwerk- en padgegevens. Bij twee mediatests zijn opzettelijk fictieve inloggegevens gebruikt. De meegestuurde media zijn beperkt tot de gedocumenteerde voorbeelden en finale-effecten. Beschikbare beschrijvende metadata is uit deze media verwijderd. Een patrooncontrole dekt alleen de gebruikte signalen af.
 - De schone npm-installatie, TypeScript-build en 78 regressietests slaagden. Lokale links en assets in de gebouwde pagina’s zijn gecontroleerd. De browserverbinding naar de lokale testserver liep vast. De volledige desktop- en mobiele browsercontrole staat nog open.

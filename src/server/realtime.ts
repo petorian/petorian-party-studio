@@ -109,7 +109,7 @@ export function attachRealtime(server: HttpServer, engine = new Engine(starterQu
       if(typeof ack!=='function')return;
       if(role!=='host'||!allowed())return ack({ok:false,error:'Niet toegestaan'});
       const sorted=[...processing].sort((a,b)=>a-b);
-      ack({ok:true,connections:io.engine.clientsCount,players:engine.players.size,uptime:process.uptime(),memoryMB:process.memoryUsage().rss/1048576,eventLoopP95Ms:loop.percentile(95)/1e6,processingP95Ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]??0,samples:sorted.length});
+      ack({ok:true,connections:io.engine.clientsCount,playerConnections:io.sockets.adapter.rooms.get('players')?.size??0,players:engine.players.size,uptime:process.uptime(),memoryMB:process.memoryUsage().rss/1048576,eventLoopP95Ms:loop.percentile(95)/1e6,processingP95Ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)]??0,samples:sorted.length});
     });
     const sessionAction = (payload: unknown, ack: (reply: SessionReply) => void, reconnect: boolean) => {
       if (typeof ack !== 'function') return;

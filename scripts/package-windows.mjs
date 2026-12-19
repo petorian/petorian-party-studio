@@ -22,26 +22,9 @@ try{
  run(process.execPath,[npmCli,'ci','--omit=dev','--ignore-scripts','--offline','--no-audit','--no-fund','--prefix',root]);
  const {starterQuiz}=await import(pathToFileURL(join(workspace,'dist','server','starter-quiz.js')).href);
  await mkdir(join(root,'data','quizzes'),{recursive:true});await writeFile(join(root,'data','quizzes','demo.json'),JSON.stringify(starterQuiz,null,2));
- const exampleId='e110aa00-1e34-4cf5-9498-8024af60c644';
- const example=JSON.parse(await readFile(join(workspace,'data','quizzes',exampleId+'.json'),'utf8'));
- await writeFile(join(root,'data','quizzes',exampleId+'.json'),JSON.stringify(example,null,2));
- await mkdir(join(root,'data','media'),{recursive:true});
- for(const filename of [
-  'DEMO_MEDIA.md','e110aa00-1e34-4cf5-9498-8024af60c601.jpg',
-  'e110aa00-1e34-4cf5-9498-8024af60c602.png','e110aa00-1e34-4cf5-9498-8024af60c603.png',
-  'e110aa00-1e34-4cf5-9498-8024af60c604.png','e110aa00-1e34-4cf5-9498-8024af60c605.wav',
-  'e110aa00-1e34-4cf5-9498-8024af60c606.wav','e110aa00-1e34-4cf5-9498-8024af60c607.mp4',
- ]) await cp(join(workspace,'data','media',filename),join(root,'data','media',filename));
  await writeFile(join(root,'BUILD.json'),JSON.stringify({product:pkg.name,version:pkg.version,platform:'windows',arch:process.arch,node:process.version,builtAt:new Date().toISOString(),includesUserData:false},null,2));
  run('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Compress-Archive -LiteralPath $env:PPS_PACKAGE_ROOT -DestinationPath $env:PPS_PACKAGE_ZIP -CompressionLevel Optimal -Force"],{env:{...process.env,PPS_PACKAGE_ROOT:root,PPS_PACKAGE_ZIP:zip}});
  const bytes=await readFile(zip),hash=createHash('sha256').update(bytes).digest('hex');await writeFile(zip+'.sha256',hash+'  '+zip.split(/[\\/]/).at(-1)+'\n');
- // Also prepare the stable asset consumed by the existing release publisher.
- const stableName=`Party-Studio-0.3.0-windows-${process.arch}.zip`;
- const stableZip=join(workspace,'release',stableName);
- if(zip!==stableZip){
-  await cp(zip,stableZip);
-  await writeFile(stableZip+'.sha256',hash+'  '+stableName+'\n');
- }
  console.log(`Pakket: ${zip}\nGrootte: ${(bytes.length/1024/1024).toFixed(1)} MB\nSHA256: ${hash}`);
 }finally{
  const location=relative(workspace,staging);if(!location.startsWith('..')&&!isAbsolute(location)&&location.startsWith('.tools'))await rm(staging,{recursive:true,force:true});

@@ -11,6 +11,6 @@ export function activateStageMedia(root,{prepare=false}={}){
  // A real click on the stage grants autoplay permission in browsers that require it.
  if(!prepare&&!root.querySelector('[data-stage-youtube]'))return;
  if(navigator.userActivation?.hasBeenActive)return;
- const button=document.createElement('button');button.className='stage-media-activate';button.type='button';button.textContent=prepare?'Stage activeren':'Beeld en geluid activeren';button.title='Eenmalig op dit stage-scherm klikken om automatisch afspelen met geluid toe te staan.';
+ const button=document.createElement('button');button.className='stage-media-activate';button.type='button';button.textContent='Klik om beeld en geluid te starten';button.title='Eenmalig op dit stage-scherm klikken om automatisch afspelen met geluid toe te staan.';
  button.onclick=()=>{button.remove();root.querySelectorAll('[data-stage-youtube] iframe').forEach(frame=>{frame.src=frame.src;});};root.append(button);
 }

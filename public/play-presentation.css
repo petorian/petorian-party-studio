@@ -1,4 +1,9 @@
 /* Presentation accessibility. Keep question and answer colours with their quiz theme. */
+.player-shell #send-typed.unsent { outline: 3px solid var(--player-gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .player-shell #send-typed.unsent { animation: unsent-outline 1s ease-in-out infinite alternate; }
+  @keyframes unsent-outline { to { outline-offset: 6px; } }
+}
 .player-shell .player-controller :is(button,input,select):focus-visible,
 .player-shell .profile-entry :is(button,input,select):focus-visible,
 .stage-shell :is(button,a,select):focus-visible {

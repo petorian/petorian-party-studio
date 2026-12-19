@@ -10,7 +10,7 @@ De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstelle
 
 Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.
 
-Vergelijk het versienummer in de appheader met de versie in de ZIP-naam. De releasepagina blijft het vaste adres voor de nieuwste download.
+Vergelijk het versienummer in de appheader met de versie in de ZIP-naam. De releasepagina blijft het vaste adres voor de nieuwste download. De ZIP bevat de startquiz. De extra voorbeeldquiz en bijbehorende media staan in deze bronrepository.
 
 ### Bijwerken naar een nieuw Windows-pakket
 

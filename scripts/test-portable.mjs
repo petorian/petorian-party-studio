@@ -23,13 +23,12 @@ async function stop(){sockets.splice(0).forEach(s=>s.disconnect());launcher.stdi
 async function connect(role,token){const s=io(base,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((yes,no)=>{s.once('state:sync',yes);s.once('connect_error',no);});return s;}
 try{
  const extraction=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:PPS_ZIP,$env:PPS_EXTRACT)"],{env:{...process.env,PPS_ZIP:zip,PPS_EXTRACT:temp},windowsHide:true,encoding:'utf8'});assert.equal(extraction.status,0,extraction.stderr);
- assert.deepEqual((await readdir(join(root,'data'))).sort(),['media','quizzes']);assert.ok((await readFile(join(root,'runtime','LICENSE.txt'),'utf8')).includes('Node.js'));
+ assert.deepEqual(await readdir(join(root,'data')),['quizzes']);assert.ok((await readFile(join(root,'runtime','LICENSE.txt'),'utf8')).includes('Node.js'));
  assert.ok((await readFile(join(root,'LICENSE'),'utf8')).includes('PolyForm Noncommercial License 1.0.0'));
  assert.equal(await access(join(root,'node_modules','typescript')).then(()=>true,()=>false),false);
  await start();
  for(const path of ['/','/studio','/host','/play','/stage','/assets/finale.js','/assets/audio/finale-victory.wav'])assert.equal((await fetch(base+path)).status,200,path);
- const quizzes=await(await fetch(base+'/api/quizzes')).json();assert.deepEqual(quizzes.map(item=>item.id).sort(),['demo','e110aa00-1e34-4cf5-9498-8024af60c644']);
- assert.equal((await fetch(base+'/media/e110aa00-1e34-4cf5-9498-8024af60c601.jpg')).status,200);
+ const quizzes=await(await fetch(base+'/api/quizzes')).json();assert.deepEqual(quizzes.map(item=>item.id),['demo']);
  const studioHtml=await (await fetch(base+'/studio')).text();
  assert.match(studioHtml,/<title>Party Studio<\/title>/);
  const build=JSON.parse(await readFile(join(root,'BUILD.json'),'utf8'));

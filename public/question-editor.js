@@ -20,7 +20,7 @@ export function configureType(q,type){
 }
 
 export function presetField(id,label,values,unit){
- return `<label class="studio-preset">${label}<select id="${id}"><option value="">Aangepast</option>${values.map(value=>`<option value="${value}">${value} ${unit}</option>`).join('')}</select></label>`;
+ return `<div class="studio-presets" id="${id}" role="group" aria-label="${label}">${values.map(value=>`<button type="button" value="${value}" aria-pressed="false">${value} ${unit}</button>`).join('')}</div>`;
 }
 
-export function scoreFields(q){if(['word','vote','poll'].includes(q.type))return '';return `<details class="editor-extra"><summary>Punten <small>${q.base} basispunten</small></summary>${presetField('base-preset','Basispunten kiezen',[250,500,1000],'pt')}<label>Basispunten<input id="score-base" type="number" min="0" max="100000" step="1" value="${q.base}"></label>${!['estimate','majority','minority'].includes(q.type)?`${presetField('bonus-preset','Snelheidsbonus kiezen',[0,250,500],'pt')}<label>Maximale snelheidsbonus<input id="score-bonus" type="number" min="0" max="100000" step="1" value="${q.bonus}"></label>`:'<small>Deze spelvorm gebruikt geen snelheidsbonus.</small>'}</details>`;}
+export function scoreFields(q){if(['word','vote','poll'].includes(q.type))return '';return `<details class="editor-extra"><summary>Punten <small>${q.base} basispunten</small></summary><label>Basispunten<input id="score-base" type="number" min="0" max="100000" step="1" value="${q.base}"></label>${presetField('base-preset','Basispunten kiezen',[250,500,1000],'pt')}${!['estimate','majority','minority'].includes(q.type)?`<label>Maximale snelheidsbonus<input id="score-bonus" type="number" min="0" max="100000" step="1" value="${q.bonus}"></label>${presetField('bonus-preset','Snelheidsbonus kiezen',[0,250,500],'pt')}`:'<small>Deze spelvorm gebruikt geen snelheidsbonus.</small>'}</details>`;}

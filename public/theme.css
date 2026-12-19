@@ -13,9 +13,8 @@
 
 .theme-control { display: flex; flex: none; align-items: center; gap: 6px; font-size: 11px; }
 .theme-control select { width: auto; min-height: 36px; margin: 0; padding: 5px 8px; font: inherit; }
-.stage-shell .theme-control { display: none; }
+.stage-shell .theme-control, .player-shell .theme-control { display: none; }
 .stage-shell:has(.show-intro,.show-lobby)>header { left: 2vw; right: auto; }
-.stage-shell:has(.show-intro,.show-lobby) .theme-control { display: flex; pointer-events: auto; }
 .studio-preview-frame .theme-control { display: none; }
 .show-verdict-miss { display: none; }
 
@@ -165,6 +164,18 @@
   border-radius: 4px;
 }
 :is([data-theme="arcade"],[data-theme="pop"]) .studio-shell :is(.back-library,.library-picker,.thumb-meta,.thumb-art>i,.properties-panel label) { color: var(--muted); }
+
+:is([data-theme="arcade"],[data-theme="pop"]) .studio-shell dialog {
+  background: var(--theme-panel);
+  border-color: var(--theme-edge);
+  color: var(--theme-text);
+}
+:is([data-theme="arcade"],[data-theme="pop"]) .studio-shell dialog label {
+  color: var(--theme-muted);
+}
+:is([data-theme="arcade"],[data-theme="pop"]) .studio-shell dialog :is(input, select) {
+  color: var(--theme-text);
+}
 :is([data-theme="arcade"],[data-theme="pop"]) .studio-shell :is(.studio-round>summary,.properties-panel h3) { color: var(--theme-warn); }
 :is([data-theme="arcade"],[data-theme="pop"]) .preview-splitter span { background: var(--theme-edge); }
 :is([data-theme="arcade"],[data-theme="pop"]) .preview-splitter:is(:hover,:focus-visible) span { background: var(--accent); }
@@ -616,7 +627,7 @@
   font-size: 15px;
   white-space: nowrap;
 }
-:is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .creative-workspace .center-caption > span {
+:is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .creative-workspace .studio-question-heading > span {
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--theme-raised,var(--panel));
@@ -670,16 +681,27 @@
   :is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .creative-workspace .studio-center {
     grid-template-rows: 36px minmax(166px,var(--preview-share,48fr)) 12px minmax(160px,var(--editor-share,52fr));
   }
-  :is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .creative-workspace .center-caption {
-    padding: 0 184px 4px 0;
-  }
-  :is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .studio-center #interactive-preview:not(.preview-expanded) .preview-top {
-    position: absolute;
-    top: 10px;
-    right: var(--editor-inset);
-    margin: 0;
-  }
-  :is([data-theme="arcade"],[data-theme="pop"],[data-theme="classic"]) .studio-shell .studio-center #interactive-preview:not(.preview-expanded) .preview-top > b {
-    display: none;
-  }
+}
+body #action-confirmation {
+  max-width: min(440px,calc(100vw - 32px));
+  background: var(--theme-panel,var(--panel));
+  color: var(--theme-text,inherit);
+  border: 1px solid var(--theme-edge,var(--line));
+  padding: 20px;
+}
+body #action-confirmation::backdrop { background: #0008; }
+body #action-confirmation .actions { justify-content: flex-end; }
+body #action-confirmation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+:is([data-theme="arcade"],[data-theme="pop"]) .host-shell .desk-popover {
+  color: var(--theme-text);
+  scrollbar-color: var(--theme-edge) transparent;
+}
+:is([data-theme="arcade"],[data-theme="pop"]) .host-shell :is(.desk-popover a,.desk-popover .code,.lobby-invite .code) {
+  color: var(--theme-accent);
+}
+:is([data-theme="arcade"],[data-theme="pop"]) .host-shell .host-resume button {
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: var(--theme-on-primary);
 }

@@ -1,5 +1,5 @@
 import {renderFinale,tickFinale} from '/assets/finale.js?v=finale-25';
-import {activateStageMedia} from '/assets/media-playback.js?v=playback-selection-9';
+import {activateStageMedia} from '/assets/media-playback.js?v=review-7';
 import {avatars as icons} from '/assets/avatars.js?v=playback-selection-9';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 

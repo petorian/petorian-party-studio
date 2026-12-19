@@ -246,3 +246,31 @@
   background: var(--ui-surface,var(--panel));
   color: var(--ui-text,inherit);
 }
+
+.host-shell :is(.app-version, .desk-heading span, .prep-check label, .desk-utilities .desk-guide-toggle),
+.host-live :is(.desk-rundown h2, .desk-cue small, .desk-stats > span, .desk-next h2,
+  .desk-stage-title h2, .desk-stage-card > small, .desk-player-status h2,
+  .desk-player-status summary, .desk-status-list small, .desk-guide-note span,
+  .desk-participant > b, .desk-participant > small) {
+  font-size: 12px;
+}
+.host-live #host-live-answers table { font-size: 13px; }
+.host-live #host-live-answers :is(th, td) { padding-block: 5px; }
+.host-live .desk-cue.current > span { overflow-wrap: break-word; }
+
+@media (min-width: 701px) {
+  body.host-live .desk-center .desk-participants-panel {
+    flex-basis: clamp(110px, 15vh, 156px);
+  }
+}
+
+.prep-phone-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.prep-phone-check img { flex: none; background: white; }
+.prep-phone-check a { color: var(--ui-text, inherit); }
+.prep-phone-check p.is-connected { color: var(--ui-success, #69e5ae); font-weight: 650; }

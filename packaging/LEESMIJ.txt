@@ -8,17 +8,17 @@ STARTEN
 2. Bewaar de map op een plek waar je mag schrijven, bijvoorbeeld Documenten.
 3. Dubbelklik op Start Party Studio.cmd.
 4. De browser opent automatisch zodra de server gereed is.
-   Laat het Party Studio-venster open tijdens de quiz.
+   Laat het startvenster open tijdens de quiz.
 
 TELEFOONS EN PODIUM
 Laptop en telefoons moeten hetzelfde wifi-netwerk gebruiken.
 Als Windows netwerktoegang vraagt, sta toegang op je privénetwerk toe.
 Kies in Quizmaster het juiste wifi-adres en gebruik de QR-code.
-Open de stage op je presentatiescherm en activeer die eenmaal voor geluid.
+Open het presentatiescherm en kies eenmaal Klik om beeld en geluid te starten.
 Voor lokale vragen en finale is geen internet nodig; externe video wel.
 
 AFSLUITEN
-Druk op ENTER in het Party Studio-venster. De sessie wordt opgeslagen en de
+Druk op ENTER in het startvenster. De sessie wordt opgeslagen en de
 server sluit af. Bij de volgende start wordt de sessie hersteld.
 Sluit bij voorkeur op deze manier af, zodat de laatste wijzigingen bewaard zijn.
 

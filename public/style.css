@@ -160,3 +160,12 @@ main.player{max-width:740px}.entry-card,.waiting-card{max-width:420px;margin:6vh
 .show-type-guide li b{display:grid;place-items:center;width:4.8vh;height:4.8vh;border-radius:50%;background:#a78bfa;color:#170e24;font-size:2.4vh}
 .show-type-guide>small{font-size:1.9vh;color:#c4b5d6}
 @media(prefers-reduced-motion:no-preference){.show-type-guide .guide-icon{animation:guide-enter .3s ease-out}@keyframes guide-enter{from{transform:scale(.9);opacity:.5}to{transform:scale(1);opacity:1}}}
+
+.show-lobby h1, #join-heading { text-wrap: balance; }
+.show-lobby aside a { font-size: clamp(20px, 1.65vw, 52px); }
+.stage-canvas:has(.show-lobby) > .stage-media-activate {
+  position: static;
+  flex: none;
+  align-self: flex-start;
+  margin-top: 12px;
+}
