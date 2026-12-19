@@ -5,8 +5,8 @@ const repo=process.env.GITHUB_REPOSITORY||'petorian/petorian-party-studio';
 if(!/^[a-z\d][a-z\d-]*\/[a-z\d_.-]+$/i.test(repo))throw Error('Ongeldige GitHub-repository');
 const [owner,name]=repo.split('/');
 const base=`https://${owner.toLowerCase()}.github.io/${name}/`;
-// Existing public download URL stays the same when the app version increases.
-const windowsDownload=`https://github.com/${repo}/releases/download/v0.3.0-windows/Party-Studio-0.3.0-windows-x64.zip`;
+// The release page is stable while each ZIP carries its own version.
+const windowsDownload=`https://github.com/${repo}/releases/latest`;
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 await mkdir('_site/demo/shared',{recursive:true});
 for(const name of ['index.html','demo/index.html','docs/index.html']){
