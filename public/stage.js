@@ -11,7 +11,7 @@ function stop(){document.querySelector('.stage-canvas')?.getAnimations({subtree:
 export function resetStage(){stop();seen=false;key='';}
 if(location.pathname==='/stage')document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 if(location.pathname==='/stage')document.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Escape'){e.preventDefault();stop();}});
-function header(s,label){return `<div class="show-header"><b>PETORIAN PARTY STUDIO</b><span>${esc(label)}</span></div><div class="show-progress"><i style="width:${100*(s.index+1)/s.total}%"></i></div>`;}
+function header(s,label){return `<div class="show-header"><b>PARTY STUDIO</b><span>${esc(label)}</span></div><div class="show-progress"><i style="width:${100*(s.index+1)/s.total}%"></i></div>`;}
 function standings(s,animate){
  const rows=s.stageData?.standings||[],final=s.phase==='FINISHED',visible=rows.filter(p=>p.order<top||(animate&&p.previousOrder<top));
  const leader=rows.find(p=>p.order===0),oldLeader=rows.find(p=>p.previousOrder===0),newLeader=leader&&oldLeader&&leader.rank===1&&leader.id!==oldLeader.id&&leader.score>oldLeader.score;
@@ -36,7 +36,7 @@ function reveal(s){
  const heading=r.type==='word'?'Jullie woorden':['vote','poll'].includes(r.type)?'Zo is er gestemd':r.type==='majority'?'De meerderheid kiest…':r.type==='minority'?'De minderheid kiest…':r.type==='estimate'?'De werkelijke waarde':r.type==='ranking'?'De juiste volgorde':r.type==='text'&&!r.solutionLabel?'Antwoorden beoordeeld':'Het juiste antwoord is…';
  const answer=['majority','minority'].includes(r.type)?winners.map(i=>r.options[i]).join(' · '):r.type==='word'||r.type==='vote'||r.type==='poll'||r.type==='ranking'?'':r.solutionLabel||'';
  let content='';
- if(histogram)content=`<div class="show-distribution">${r.options.map((o,i)=>{const count=r.counts[i],pct=total?Math.round(count/total*100):0;return `<div class="show-distribution-row answer-${i}"><span class="show-answer-letter">${String.fromCharCode(65+i)}</span><b>${esc(o)}</b><div class="show-bar"><i style="--bar-width:${pct}%"></i></div><span>${pct}% <small>(${count})</small></span><em>${r.type!=='poll'&&winners.includes(i)?'✓':''}</em></div>`;}).join('')}</div>`;
+ if(histogram)content=`<div class="show-distribution">${r.options.map((o,i)=>{const count=r.counts[i],pct=total?Math.round(count/total*100):0,verdict=r.type==='poll'||!winners.length?'':winners.includes(i)?'<span aria-label="Juist">✓</span>':'<span class="show-verdict-miss" aria-label="Onjuist">×</span>';return `<div class="show-distribution-row answer-${i}"><span class="show-answer-letter">${String.fromCharCode(65+i)}</span><b>${esc(o)}</b><div class="show-bar"><i style="--bar-width:${pct}%"></i></div><span>${pct}% <small>(${count})</small></span><em>${verdict}</em></div>`;}).join('')}</div>`;
  else if(r.type==='ranking')content=`<ol class="show-order">${(r.solution||[]).map(i=>`<li>${esc(r.options[i])}</li>`).join('')}</ol>`;
  else if(r.type==='estimate'||r.type==='numeric'){
  const values=entries.map(a=>a.value).filter(v=>typeof v==='number'),target=Number(r.solution),min=Math.min(target,...values),max=Math.max(target,...values),position=v=>max===min?50:5+90*(v-min)/(max-min);

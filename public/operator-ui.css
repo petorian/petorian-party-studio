@@ -1,0 +1,138 @@
+/* Shared operator primitives. Quiz renderers and answer palettes have their own tokens. */
+.operator-appearance[hidden] { display: none; }
+.operator-appearance {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.operator-appearance select {
+  width: auto;
+  min-height: 36px;
+  padding: 5px 8px;
+  margin: 0;
+  font: inherit;
+}
+body:is(.studio-shell,.host-shell)>header .operator-appearance span { color: inherit; }
+
+:root[data-operator-appearance] {
+  --ui-font: system-ui, sans-serif;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-radius: 6px;
+  --ui-surface: #fff;
+  --ui-raised: #e9eff7;
+  --ui-border: #8c9eb7;
+  --ui-text: #17243d;
+  --ui-muted: #445775;
+  --ui-action: #1d4ed8;
+  --ui-on-action: #fff;
+  --ui-focus: #1649bb;
+  --ui-success: #08604c;
+  --ui-danger: #a0243d;
+}
+:root[data-operator-appearance="dark"] {
+  --ui-surface: #1b2535;
+  --ui-raised: #293950;
+  --ui-border: #7084a0;
+  --ui-text: #f2f6fd;
+  --ui-muted: #becde1;
+  --ui-action: #a5c5ff;
+  --ui-on-action: #122549;
+  --ui-focus: #b6d2ff;
+  --ui-success: #84e2c6;
+  --ui-danger: #ff9aab;
+}
+
+[data-operator-appearance] body:is(.studio-shell,.host-shell)>header {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  font-family: var(--ui-font);
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell)>header :is(#connection,a>span) { color: var(--ui-muted); }
+[data-operator-appearance] body:is(.studio-shell,.host-shell)>header nav a { color: var(--ui-text); }
+[data-operator-appearance] body:is(.studio-shell,.host-shell)>header nav a:is([aria-current],:hover) {
+  color: var(--ui-text);
+  background: var(--ui-raised);
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell) :is(header,.quiz-library,.studio-toolbar,.desk-heading) :is(select,input[type="search"],button:not(.primary),.button:not(.primary)) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell) :is(.quiz-library,.studio-toolbar,.desk-heading) .primary {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-on-action);
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell) .quiz-library .library-view [aria-pressed="true"] {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: var(--ui-on-action);
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell) .quiz-library button.danger { color: var(--ui-danger); }
+[data-operator-appearance] body:is(.studio-shell,.host-shell) .quiz-library .library-search input::placeholder { color: var(--ui-muted); }
+[data-operator-appearance] body:is(.studio-shell,.host-shell) :is(header,.library-tools,.studio-toolbar,.desk-heading)
+  :is(a,button,input,select,summary):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+[data-operator-appearance] body:is(.studio-shell,.host-shell) #notice {
+  color: var(--ui-on-action);
+  background: var(--ui-action);
+  border-radius: var(--ui-radius);
+}
+[data-operator-appearance] body.studio-shell .studio-toolbar {
+  padding-inline: var(--ui-space-3);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+}
+[data-operator-appearance] body.studio-shell .studio-toolbar :is(#save-status,.back-library,#quiz-settings-name) { color: var(--ui-muted); }
+
+[data-operator-appearance] body.host-live :is(.desk-rundown,.desk-question-panel,.desk-participants-panel,.desk-stage-card,.desk-standings) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+[data-operator-appearance] body.host-live :is(.desk-rundown,.desk-question-panel,.desk-participants-panel,.desk-stage-card,.desk-standings) h2 {
+  color: var(--ui-text);
+}
+[data-operator-appearance] body.host-live :is(.desk-cue,.desk-participant) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+[data-operator-appearance] body.host-live :is(.desk-cue.current,.desk-standings .desk-leaderboard li:first-child:not(.desk-empty)) {
+  background: var(--ui-raised);
+}
+[data-operator-appearance] body.host-live .desk-cue.current {
+  border-color: var(--ui-focus);
+  box-shadow: inset 3px 0 var(--ui-focus);
+}
+[data-operator-appearance] body.host-live :is(.desk-cue small,.desk-cue.completed > span,.desk-stage-card > small,.desk-next h2,.desk-empty,.desk-question-heading > span,.desk-participants-heading > span,.desk-participant > small) {
+  color: var(--ui-muted);
+}
+[data-operator-appearance] body.host-live :is(.desk-correct,.desk-participant.received:not(.wrong)>small) { color: var(--ui-success); }
+[data-operator-appearance] body.host-live .desk-participant.wrong > small { color: var(--ui-danger); }
+[data-operator-appearance] body.host-live .desk-bottom .desk-main-actions button {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+[data-operator-appearance] body.host-live .desk-bottom .desk-main-actions button.primary {
+  background: var(--ui-action);
+  color: var(--ui-on-action);
+  border-color: var(--ui-action);
+}
+
+@media (max-width: 1000px) {
+  .operator-appearance > span { display: none; }
+}
+@media (max-width: 700px) {
+  .operator-appearance select { min-height: 44px; font-size: 16px; }
+}

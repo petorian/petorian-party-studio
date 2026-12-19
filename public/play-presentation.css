@@ -1,0 +1,81 @@
+/* Presentation accessibility. Keep question and answer colours with their quiz theme. */
+.player-shell .player-controller :is(button,input,select):focus-visible,
+.player-shell .profile-entry :is(button,input,select):focus-visible,
+.stage-shell :is(button,a,select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.player-shell .player-controller .options .answer-card:focus-visible {
+  outline: 3px solid var(--theme-text,#fff);
+  outline-offset: 2px;
+}
+.player-shell #typed-answer {
+  font-size: 16px;
+  scroll-margin-block: 12px;
+}
+.player-shell .player-controller :is(.type-submit,.vote-input button) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.player-shell .player-controller .type-error:empty,
+.player-shell .player-controller .ranking-status:empty { margin: 0; }
+.player-shell .player-controller .ranking-input li {
+  gap: 5px;
+  padding: 5px 6px;
+}
+.player-shell .ranking-input :is(.ranking-grip,[data-rank-direction]) {
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  touch-action: manipulation;
+}
+.player-shell .ranking-input .ranking-grip { touch-action: none; }
+.player-shell .ranking-input [aria-disabled="true"] { opacity: .6; cursor: default; }
+.player-shell .player-controller .type-input > label { display: block; }
+.player-shell .player-controller .type-input > label input { margin-top: 6px; }
+.player-shell .personal-finale { padding-bottom: max(16px,env(safe-area-inset-bottom)); }
+
+[data-theme="pop"] .player-shell .player-controller :is(.ranking-input li,.vote-input button) {
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-edge);
+  color: var(--theme-text);
+}
+[data-theme="pop"] .player-shell .player-controller .ranking-input button {
+  background: var(--theme-raised);
+  border: 1px solid var(--theme-edge);
+  color: var(--theme-text);
+}
+[data-theme="pop"] .player-shell .controller-interlude .interlude-symbol {
+  color: var(--theme-teal);
+  background: var(--pop-good-surface);
+}
+[data-theme="pop"] .player-shell .personal-final-avatar,
+[data-theme="pop"] .player-shell .personal-final-stats > span {
+  background: var(--theme-panel);
+  border-color: var(--theme-edge);
+  box-shadow: var(--pop-shadow);
+}
+[data-theme="pop"] .player-shell .personal-final-place strong,
+[data-theme="pop"] .player-shell .personal-final-stats b { color: var(--theme-accent); }
+[data-theme="pop"] .player-shell .personal-final-place,
+[data-theme="pop"] .player-shell .personal-final-stats > span,
+[data-theme="pop"] .player-shell .personal-finale > p:last-child { color: var(--theme-muted); }
+
+.stage-shell .show-type-guide :is(li,p,small),
+.stage-shell .show-answer b { overflow-wrap: anywhere; }
+.stage-shell .show-distribution-row > b { min-width: 0; }
+.stage-shell .show-answer .show-answer-letter { flex-shrink: 0; }
+@media (min-aspect-ratio: 16/10) and (min-width: 768px) {
+  .stage-shell .show-answers:is([data-count="5"],[data-count="6"]) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 480px) {
+  .player-shell .player-controller .options .answer-card { min-height: 52px; }
+  .player-shell .player-controller[data-answer-count="6"] .options .answer-card { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-shell .player-controller :is(.answer-card,.buzzer):active { transform: none; }
+  .player-shell .player-controller .waiting-dots { animation: none; }
+}

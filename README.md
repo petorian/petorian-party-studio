@@ -1,10 +1,10 @@
-# Petorian Party Studio
+# Party Studio
 
 Voor quizmakers die thuis, in een vereniging of op een evenement een eigen quizavond willen organiseren. Bouw een quiz in Studio, bedien het spel als quizmaster en laat spelers deelnemen via hun telefoon op hetzelfde netwerk. Een apart podiumscherm toont de vragen, uitslagen en Grand Finale.
 
 [Projectsite](https://petorian.github.io/petorian-party-studio/) · [Browserdemo](https://petorian.github.io/petorian-party-studio/demo/) · [Handleiding](https://petorian.github.io/petorian-party-studio/docs/)
 
-De publieke links horen bij de voorgestelde GitHub Pages-locatie en worden actief na publicatie.
+De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstellen en inklappen. In Quizmaster toont het draaiboek miniaturen bij afbeeldingsvragen.
 
 ## Lokaal draaien
 
@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-Open [Petorian Party Studio](http://localhost:3000). Kies een voorbeeldquiz via **Quizmaster**, open de lobby en laat spelers de QR-code scannen. Open **Presentatiescherm** voor het podium.
+Open [Party Studio](http://localhost:3000). Kies een voorbeeldquiz via **Quizmaster**, open de lobby en laat spelers de QR-code scannen. Open **Presentatiescherm** voor het podium.
 
 `npm test` draait de regressietests. Met `npm run test:load` en `npm run test:load:types` test je de lokale server met gesimuleerde spelers. Op Windows kun je het portable pakket bouwen met `node scripts/package-windows.mjs`.
 

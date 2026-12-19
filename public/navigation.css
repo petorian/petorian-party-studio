@@ -35,3 +35,6 @@ body.player-shell>header>a>span{display:inline}
 body.studio-shell,body.host-shell{display:flex;flex-direction:column}
 .studio-shell main,.studio-shell.library-mode main,.host-shell main{height:auto;flex:1;min-height:0;width:100%}
 body.player-shell>header a:after{content:none}
+
+/* Wrapping the Quizmaster navigation must also grow the header. */
+body.host-shell>header{height:auto;flex-wrap:wrap}

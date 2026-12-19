@@ -201,3 +201,48 @@
 .host-shell .desk-guide-toggle input{width:15px;height:15px;margin:0;accent-color:#b99aff}
 .desk-guide-note{border:1px solid #725194;background:#39284c;color:#e3cffd;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;margin:0 0 12px}
 .desk-guide-note b,.desk-guide-note span{display:block}.desk-guide-note span{font-size:11px;color:#c4b5d6;margin-top:3px}
+
+.host-shell .host-session { --desk-panel-inset: 14px; }
+.host-shell .host-lobby-layout > .desk-panel,
+.host-live .desk-workspace :is(.desk-rundown,.desk-question-panel,.desk-participants-panel,.desk-stage-card,.desk-standings) {
+  padding-inline: var(--desk-panel-inset);
+}
+.host-live .desk-stats { padding-inline: var(--desk-panel-inset); }
+.desk-cue-thumbnail {
+  display: block;
+  width: 42px;
+  height: 32px;
+  margin-bottom: 4px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.host-live .desk-next {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 9px var(--desk-panel-inset);
+  border: 1px solid var(--ui-border,var(--line));
+  border-radius: 8px;
+  background: var(--ui-surface,var(--panel));
+  color: var(--ui-text,inherit);
+}
+.host-live .desk-next h2 {
+  font-size: 11px;
+  margin: 0 0 4px;
+  color: var(--ui-muted,var(--muted));
+}
+.host-live .desk-next p {
+  margin: 0;
+  max-height: 3.2em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.host-live .desk-participants-heading > span { text-align: end; }
+.host-live .desk-participant-grid .desk-participant > b { display: block; }
+.host-live .desk-stats .timer { font-size: clamp(24px,2.4vw,36px); line-height: 1; }
+.host-live .desk-stage-card.is-expanded {
+  background: var(--ui-surface,var(--panel));
+  color: var(--ui-text,inherit);
+}

@@ -1,11 +1,11 @@
-import {createHostDesk} from '/assets/host-desk.js?v=finale-24';
-import {openQuizLibrary} from '/assets/quiz-library-view.js?v=finale-23';
+import {createHostDesk} from '/assets/host-desk.js?v=party-rundown';
+import {openQuizLibrary} from '/assets/quiz-library-view.js?v=party-finale-23';
 import {embedPlaybackUrl} from '/assets/media-playback.js?v=navigation-16';
 import {avatars as avatar,avatarCatalog} from '/assets/avatars.js?v=navigation-16';
-import {inputView,bindInputs,formatAnswer,isInput,questionTypes} from '/assets/question-ui.js?v=finale-23';
+import {inputView,bindInputs,formatAnswer,isInput,questionTypes} from '/assets/question-ui.js?v=ux-4';
 import {chooseHostQuiz} from '/assets/host-library.js?v=navigation-16';
-import {renderStage,tickStage,updateStageCounts,resetStage} from '/assets/stage.js?v=standings-26';
-import {openStudio} from '/assets/studio.js?v=navigation-16';
+import {renderStage,tickStage,updateStageCounts,resetStage} from '/assets/stage.js?v=party-arcade-27';
+import {openStudio} from '/assets/studio.js?v=studio-layout-2';
 const $=s=>document.querySelector(s),root=$('#app');
 const studioPreview=new URLSearchParams(location.search).has('studioPreview')&&parent!==window,hostPreview=new URLSearchParams(location.search).has('hostPreview')&&parent!==window;let hostDesk,setupInitial,setupWaiting=new URLSearchParams(location.search).has('setup');
 const path=location.pathname,host=path==='/host'||path==='/diagnostics',player=path==='/play',stage=path==='/stage';
@@ -124,7 +124,7 @@ function controls(){const p=state.phase;let buttons=[];
 function networkPanel(){if(!network)return '';const chosen=localStorage.getItem('pps-address');const selected=network.interfaces.find(n=>n.address===chosen)||network.interfaces[0]||{address:'127.0.0.1',name:'Alleen deze laptop',url:`http://127.0.0.1:${network.port}/play`};return `${stage?'':`<label>Verbindingsadres<select id="interface">${(network.interfaces.length?network.interfaces:[selected]).map(n=>`<option value="${n.address}" ${n.address===selected.address?'selected':''}>${escape(n.name)} · ${n.address}</option>`).join('')}</select></label>`}<img class="qr" alt="QR-code om deel te nemen" src="/api/qr?address=${selected.address}"><p><a href="${selected.url}">${selected.url}</a></p><p class="code">${state.code}</p><small>Zelfde WiFi vereist · Poort ${network.port}</small>`;}
 function render(){if(!state)return;document.body.classList.toggle('is-question',player&&!!me&&eligible()&&!!state.question&&['QUESTION_ACTIVE','QUESTION_LOCKED','ANSWER_REVEAL','PAUSED'].includes(state.phase));const previousMedia=root.querySelector('.question-media');
  if(player&&!me){root.className='player';renderJoin();return;}
- if(path==='/'){root.innerHTML=`<span class="eyebrow">Petorian Party Studio</span><h1>Jouw quiz.<br>Een hele avond plezier.</h1><p class="home-intro">Maak iets moois, verzamel je vrienden en laat het spel beginnen.</p><div class="role-grid"><section class="card"><span class="eyebrow">01 · Maken</span><h2>Studio</h2><p class="muted">Maak je quiz, pas vragen aan en bewaar hem voor een volgende avond.</p><a class="button primary" href="/studio">Open Studio →</a></section><section class="card"><span class="eyebrow">02 · Presenteren</span><h2>Quizmaster</h2><p class="muted">Nodig spelers uit, leid de quiz en bepaal het tempo van de avond.</p><a class="button primary" href="/host">Naar Quizmaster →</a></section><section class="card"><span class="eyebrow">03 · Spelen</span><h2>Meespelen</h2><p class="muted">Doe mee met je telefoon en geef je antwoorden.</p><a class="button primary" href="/play">Meespelen →</a></section></div>`;return;}
+ if(path==='/'){root.innerHTML=`<span class="eyebrow">Party Studio</span><h1>Jouw quiz.<br>Een hele avond plezier.</h1><p class="home-intro">Maak iets moois, verzamel je vrienden en laat het spel beginnen.</p><div class="role-grid"><section class="card"><span class="eyebrow">01 · Maken</span><h2>Studio</h2><p class="muted">Maak je quiz, pas vragen aan en bewaar hem voor een volgende avond.</p><a class="button primary" href="/studio">Open Studio →</a></section><section class="card"><span class="eyebrow">02 · Presenteren</span><h2>Quizmaster</h2><p class="muted">Nodig spelers uit, leid de quiz en bepaal het tempo van de avond.</p><a class="button primary" href="/host">Naar Quizmaster →</a></section><section class="card"><span class="eyebrow">03 · Spelen</span><h2>Meespelen</h2><p class="muted">Doe mee met je telefoon en geef je antwoorden.</p><a class="button primary" href="/play">Meespelen →</a></section></div>`;return;}
  if(!host)root.className=stage?'stage':'player';
  if(stage){renderStage(root,setupWaiting?{...state,setup:true}:state,{media:mediaView,network:networkPanel});return;}
  if(host){hostDesk??=createHostDesk(root,{escape,notice,command,network,networkPanel,lobby,leaderboard,review:operatorReview,bindTools:bindDeskTools,media:mediaView});hostDesk.update(state);tick();return;}

@@ -17,7 +17,7 @@ test('HTTP-server serveert startpagina en health zonder projectbestanden te onts
     const base = `http://127.0.0.1:${address.port}`;
     const home = await fetch(base);
     assert.equal(home.status, 200);
-    assert.match(await home.text(), /Petorian Party Studio/);
+    assert.match(await home.text(), /<title>Party Studio<\/title>/);
     assert.equal(home.headers.get('x-powered-by'), null);
     assert.deepEqual(await (await fetch(base + '/health')).json(), { status: 'ok' });
     assert.equal((await fetch(base + '/config.json')).status, 404);
