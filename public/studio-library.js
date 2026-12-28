@@ -13,3 +13,19 @@ export function moveQuestion(questions,source,target,round){
  if(!Number.isInteger(source)||!Number.isInteger(target)||source<0||source>=questions.length||target<0||target>questions.length)return false;
  const [q]=questions.splice(source,1);q.round=round;questions.splice(target-(source<target?1:0),0,q);return true;
 }
+
+export function shuffleQuestions(questions,random=Math.random){
+ const rounds=new Map();
+ questions.forEach((question,index)=>{
+  if(!rounds.has(question.round))rounds.set(question.round,[]);
+  rounds.get(question.round).push(index);
+ });
+ for(const positions of rounds.values()){
+  const shuffled=positions.map(index=>questions[index]);
+  for(let i=shuffled.length-1;i>0;i--){
+   const j=Math.floor(random()*(i+1));
+   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  positions.forEach((position,index)=>questions[position]=shuffled[index]);
+ }
+}

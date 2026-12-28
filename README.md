@@ -6,6 +6,8 @@ Voor quizmakers die thuis, in een vereniging of op een evenement een eigen quiza
 
 De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstellen en inklappen. In Quizmaster toont het draaiboek miniaturen bij afbeeldingsvragen.
 
+Met **⇄ Husselen** boven de vragenlijst hussel je de vragen binnen hun rondes. Klik op **Bewaren** om die volgorde op te slaan. Je kunt vragen ook naar een andere plek of ronde slepen. De antwoordkeuzes worden per nieuwe spelavond automatisch gehusseld. Alle schermen gebruiken dezelfde volgorde en de juiste antwoorden verhuizen mee. Bij hervatten blijft de volgorde van die spelavond behouden.
+
 ## Lokaal draaien
 
 Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.

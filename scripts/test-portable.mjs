@@ -20,7 +20,7 @@ let launcher,exited;const sockets=[];
 const env={...process.env};for(const key of Object.keys(env))if(['PATH','NODE_PATH','NODE_OPTIONS'].includes(key.toUpperCase()))delete env[key];env.Path=join(process.env.SystemRoot,'System32');env.PORT=String(port);env.PPS_NO_BROWSER='1';
 async function start(){let log='';launcher=spawn(join(env.Path,'cmd.exe'),['/d','/s','/c','""Start Party Studio.cmd""'],{cwd:root,env,windowsHide:true,windowsVerbatimArguments:true,stdio:['pipe','pipe','pipe']});exited=new Promise(r=>launcher.once('exit',r));const ready=new Promise((yes,no)=>{const timer=setTimeout(()=>no(Error('Starttimeout: '+log)),15000);const receive=data=>{log+=data;if(log.includes(`Petorian Party Studio: http://localhost:${port}`)){clearTimeout(timer);yes();}};launcher.stdout.on('data',receive);launcher.stderr.on('data',receive);launcher.once('error',no);launcher.once('exit',code=>{clearTimeout(timer);no(Error('Startfout '+code+': '+log));});});await ready;}
 async function stop(){sockets.splice(0).forEach(s=>s.disconnect());launcher.stdin.write('\n');const code=await Promise.race([exited,new Promise((_,no)=>setTimeout(()=>no(Error('Veilig afsluiten duurde te lang')),8000))]);assert.equal(code,0);launcher=undefined;}
-async function connect(role,token){const s=io(base,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((yes,no)=>{s.once('state:sync',yes);s.once('connect_error',no);});return s;}
+async function connect(role,token){const s=io(base,{auth:{role,...(token?{token}:{})},transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((yes,no)=>{s.once('state:sync',state=>{s.initialState=state;yes();});s.once('connect_error',no);});return s;}
 try{
  const extraction=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:PPS_ZIP,$env:PPS_EXTRACT)"],{env:{...process.env,PPS_ZIP:zip,PPS_EXTRACT:temp},windowsHide:true,encoding:'utf8'});assert.equal(extraction.status,0,extraction.stderr);
  assert.deepEqual(await readdir(join(root,'data')),['quizzes']);assert.ok((await readFile(join(root,'runtime','LICENSE.txt'),'utf8')).includes('Node.js'));
@@ -38,9 +38,10 @@ try{
  assert.equal((await fetch(base+'/api/quizzes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(quiz)})).status,200);
  assert.equal((await fetch(base+'/api/quizzes/'+quiz.id+'/use',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({openLobby:true})})).status,200);
  const token=(await(await fetch(base+'/api/host-session',{method:'POST'})).json()).token,host=await connect('host',token),player=await connect('player');
+ assert.equal(host.initialState.question.options[host.initialState.question.correct],quiz.questions[0].options[quiz.questions[0].correct]);
  const joined=await player.timeout(3000).emitWithAck('player:join',{name:'Portable speler',avatar:'a02'});assert.equal(joined.ok,true);
  for(const action of ['preview','start'])assert.equal((await host.timeout(3000).emitWithAck('host:command',{id:randomUUID(),action})).ok,true);
- assert.equal((await player.timeout(3000).emitWithAck('player:answer',{id:randomUUID(),session:joined.state.session,round:joined.state.round,value:quiz.questions[0].correct})).ok,true);
+ assert.equal((await player.timeout(3000).emitWithAck('player:answer',{id:randomUUID(),session:joined.state.session,round:joined.state.round,value:host.initialState.question.correct})).ok,true);
  await stop();
  const checkpoint=JSON.parse(await readFile(join(root,'data','sessions','current.json'),'utf8'));assert.equal(checkpoint.players[0].name,'Portable speler');assert.ok(checkpoint.players[0].score>=500);
  await start();const returning=await connect('player');const restored=await returning.timeout(3000).emitWithAck('player:reconnect',{id:joined.player.id,token:joined.token});assert.equal(restored.ok,true);assert.equal(restored.player.id,joined.player.id);await stop();

@@ -2,6 +2,7 @@ import {questionIntro,questionIntroKey} from '../shared/question-intros.js';
 import {validateAnswer,evaluateAnswer,solution,answerLabel,type RegisteredAnswer} from './answer-mechanisms.js';
 import {stagePresentation} from './stage-presentation.js';
 import {buzzerOrder,nextBuzzerGroup} from './buzzer.js';
+import {shuffleQuizAnswers} from './quiz-order.js';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {EventEmitter} from 'node:events';
 import type {Quiz,Phase,Action,Command} from '../shared/contracts.js';
@@ -18,7 +19,7 @@ export class Engine extends EventEmitter{
  participants=new Set<string>();
  get autoReveal(){return this.quiz.autoReveal!==false;}
  constructor(public quiz:Quiz){super();}
- selectQuiz(quiz:Quiz){if(this.phase!=='LOBBY')throw Error('Rond eerst je spelavond af.');this.quiz=quiz;this.seenTypes.clear();this.index=0;this.round=randomUUID();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.changed();}
+ selectQuiz(quiz:Quiz){if(this.phase!=='LOBBY')throw Error('Rond eerst je spelavond af.');this.quiz=shuffleQuizAnswers(quiz);this.seenTypes.clear();this.index=0;this.round=randomUUID();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.changed();}
  closeQuestion(){
   if(!['QUESTION_ACTIVE','PAUSED'].includes(this.phase))return;
   const remaining=this.phase==='PAUSED'?this.remaining:Math.max(0,this.deadline-now());clearTimeout(this.timer);this.finalizeTies();this.remaining=remaining;this.phase='QUESTION_LOCKED';
@@ -47,7 +48,7 @@ export class Engine extends EventEmitter{
  if(['finaleStart','finaleSkip','finaleBoard'].includes(a)){requirePhase('FINISHED');clearTimeout(this.finaleTimer);if(a==='finaleStart'){this.finale={mode:'playing',runId:randomUUID(),startedAt:now()};this.scheduleFinale();}else this.finale={...this.finale,mode:a==='finaleBoard'?'board':'complete',startedAt:now()-16000};}
  if(a==='typeIntros'){if(typeof c.enabled!=='boolean')throw Error('Kies of je vraaguitleg wilt tonen.');this.explainTypes=c.enabled;}
  if(a==='buzzerMode'){requirePhase('LOBBY');if(!c.mode)throw Error('Kies hoe je de buzzer wilt gebruiken.');this.buzzerMode=c.mode;}
- if(a==='newGame'){requirePhase('FINISHED');this.session=randomUUID();this.code=randomBytes(3).toString('hex').toUpperCase();this.index=0;this.round=randomUUID();this.locked=false;this.players.clear();this.participants.clear();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.history=[];this.deadline=0;this.remaining=0;this.duration=0;this.phase='LOBBY';this.lobbyOpen=false;this.seenTypes.clear();this.explainTypes=true;}
+ if(a==='newGame'){requirePhase('FINISHED');this.quiz=shuffleQuizAnswers(this.quiz);this.session=randomUUID();this.code=randomBytes(3).toString('hex').toUpperCase();this.index=0;this.round=randomUUID();this.locked=false;this.players.clear();this.participants.clear();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.history=[];this.deadline=0;this.remaining=0;this.duration=0;this.phase='LOBBY';this.lobbyOpen=false;this.seenTypes.clear();this.explainTypes=true;}
  if(a==='preview'){requirePhase('LOBBY');this.phase='QUESTION_PREVIEW';}
  if(a==='arm'){requirePhase('QUESTION_PREVIEW');this.phase='QUESTION_ARMED';}
  if(a==='start'){requirePhase('QUESTION_PREVIEW','QUESTION_ARMED');this.seenTypes.add(questionIntroKey(this.question));this.participants=new Set([...this.players.values()].filter(p=>p.online&&(p.eligibleFromIndex??0)<=this.index).map(p=>p.id));this.started=now();this.duration=this.question.seconds*1000;this.deadline=this.started+this.duration;this.phase='QUESTION_ACTIVE';this.schedule();}
