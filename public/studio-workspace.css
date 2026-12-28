@@ -257,3 +257,4 @@
   background: var(--ui-accent,var(--accent));
   color: var(--ui-on-accent,var(--bg));
 }
+.quiz-shuffle-settings{border:1px solid var(--line);border-radius:8px;margin:16px 0;padding:12px 16px}.quiz-shuffle-settings legend{padding:0 6px;font-weight:650}.quiz-shuffle-settings .actions{display:flex;flex-wrap:wrap;gap:8px}.quiz-shuffle-settings p{line-height:1.5}

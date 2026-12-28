@@ -34,11 +34,15 @@ try{
  const build=JSON.parse(await readFile(join(root,'BUILD.json'),'utf8'));
  assert.ok(studioHtml.includes('title="Appversie">v'+build.version+'</small>'));
  assert.doesNotMatch(studioHtml,/operator-appearance|Quizthema volgen/);
- const original=await(await fetch(base+'/api/quizzes/demo')).json(),quiz={...original,id:randomUUID(),title:'Portabletest',questions:[{...original.questions[0],seconds:60}]};
+ const imageResponse=await fetch(base+'/api/media',{method:'POST',headers:{'Content-Type':'image/png'},body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6pQAAAABJRU5ErkJggg==','base64')});assert.equal(imageResponse.status,200);const answerImage=await imageResponse.json();
+ const original=await(await fetch(base+'/api/quizzes/demo')).json(),quiz={...original,id:randomUUID(),title:'Portabletest',questions:[{...original.questions[0],seconds:60,shuffleAnswers:false,explanation:'Toelichting bij het voorbeeldantwoord.',answerImage}]};
  assert.equal((await fetch(base+'/api/quizzes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(quiz)})).status,200);
+ const saved=await(await fetch(base+'/api/quizzes/'+quiz.id)).json();assert.equal(saved.questions[0].shuffleAnswers,false);assert.equal(saved.questions[0].explanation,quiz.questions[0].explanation);assert.deepEqual(saved.questions[0].answerImage,answerImage);
+ const preview=await(await fetch(base+'/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:saved.questions[0],reveal:true})})).json();assert.equal(preview.stage.question.explanation,quiz.questions[0].explanation);assert.deepEqual(preview.stage.question.answerImage,answerImage);assert.equal(preview.mobile.question.answerImage,undefined);
  assert.equal((await fetch(base+'/api/quizzes/'+quiz.id+'/use',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({openLobby:true})})).status,200);
  const token=(await(await fetch(base+'/api/host-session',{method:'POST'})).json()).token,host=await connect('host',token),player=await connect('player');
  assert.equal(host.initialState.question.options[host.initialState.question.correct],quiz.questions[0].options[quiz.questions[0].correct]);
+ assert.deepEqual(host.initialState.question.options,quiz.questions[0].options);
  const joined=await player.timeout(3000).emitWithAck('player:join',{name:'Portable speler',avatar:'a02'});assert.equal(joined.ok,true);
  for(const action of ['preview','start'])assert.equal((await host.timeout(3000).emitWithAck('host:command',{id:randomUUID(),action})).ok,true);
  assert.equal((await player.timeout(3000).emitWithAck('player:answer',{id:randomUUID(),session:joined.state.session,round:joined.state.round,value:host.initialState.question.correct})).ok,true);

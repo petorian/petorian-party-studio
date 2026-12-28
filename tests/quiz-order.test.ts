@@ -79,3 +79,41 @@ test('Studio husselt vragen binnen hun ronde en behoudt complete vraagobjecten',
  assert.deepEqual(questions.map(q=>q.round),['Ronde 1','Ronde 2','Ronde 1','Ronde 2']);
  const single=[a];shuffleQuestions(single);assert.equal(single[0],a);
 });
+
+test('husselen staat standaard aan; uit behoudt alle ingestelde opties en oplossingen',()=>{
+ const input=QuizSchema.parse({...quiz,questions:[
+  {...question,id:'default'},
+  {...question,id:'on',shuffleAnswers:true},
+  ...(['choice','multiple','buzzer','truefalse','poll','majority','minority'] as const).map(type=>({...question,id:type,type,options:type==='truefalse'?['Waar','Onwaar']:question.options,shuffleAnswers:false,...(type==='multiple'?{correctValues:[0,2]}:{})})),
+ ]});
+ const original=structuredClone(input),game=shuffleQuizAnswers(input,()=>0);
+ assert.deepEqual(input,original);
+ assert.deepEqual(game.questions[0].options,['Venus','Jupiter','Mars']);
+ assert.deepEqual(game.questions[1].options,game.questions[0].options);
+ assert.deepEqual(game.questions.slice(2),input.questions.slice(2));
+ assert.notEqual(game.questions[2],input.questions[2]);
+ assert.equal(QuizSchema.safeParse({...input,questions:[{...question,shuffleAnswers:'false'}]}).success,false);
+});
+
+test('aan en uit scoren hetzelfde bij meerkeuze, meerdere juiste antwoorden, waar/onwaar en buzzer',()=>{
+ for(const shuffleAnswers of [false,true])for(const type of ['choice','multiple','truefalse','buzzer'] as const){
+  const q={...question,type,shuffleAnswers,bonus:200,options:type==='truefalse'?['Waar','Onwaar']:question.options,...(type==='multiple'?{correctValues:[0,2]}:{})};
+  const saved={...quiz,questions:[q]},e=new Engine(saved);
+  try{
+   e.selectQuiz(saved);const actual=e.question;
+   if(!shuffleAnswers)assert.deepEqual(actual.options,q.options);
+   if(type==='multiple')assert.deepEqual(actual.correctValues!.map(i=>actual.options[i]),['Mars','Jupiter']);
+   else assert.equal(actual.options[actual.correct],q.options[q.correct]);
+   const right=e.join('Goed','star'),wrong=type==='buzzer'?undefined:e.join('Fout','moon');
+   const cmd=(action:any,extra={})=>e.command({id:randomUUID(),action,...extra});cmd('preview');cmd('start');
+   const send=(id:string,value?:number|number[])=>e.submit(id,{id:randomUUID(),session:e.session,round:e.round,value},e.started+e.duration/2,type==='buzzer');
+   send(right.id,type==='multiple'?actual.correctValues:actual.correct);
+   if(wrong)send(wrong.id,type==='multiple'?[actual.options.findIndex((_,i)=>!actual.correctValues!.includes(i))]:(actual.correct+1)%actual.options.length);
+   cmd('lock');if(type==='buzzer')cmd('judge',{player:right.id,correct:true});cmd('reveal');
+   assert.equal(right.score,type==='buzzer'?500:600,`${type}, husselen ${shuffleAnswers}`);
+   if(wrong)assert.equal(wrong.score,0);
+   const restored=restoreCheckpoint(checkpoint(e));try{assert.equal(restored.question.shuffleAnswers,shuffleAnswers);assert.deepEqual(restored.question.options,actual.options);assert.equal(restored.players.get(right.id)!.score,right.score);}finally{restored.dispose();}
+   cmd('finish');cmd('newGame');assert.equal(e.question.shuffleAnswers,shuffleAnswers);if(!shuffleAnswers)assert.deepEqual(e.question.options,q.options);
+  }finally{e.dispose();}
+ }
+});

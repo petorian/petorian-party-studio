@@ -4,7 +4,7 @@ import type {Quiz} from '../shared/contracts.js';
 export function shuffleQuizAnswers(quiz:Quiz,random:()=>number=Math.random):Quiz{
  const game=structuredClone(quiz);
  for(const question of game.questions){
-  if(!['choice','multiple','buzzer','truefalse','poll','majority','minority'].includes(question.type))continue;
+  if(question.shuffleAnswers===false||!['choice','multiple','buzzer','truefalse','poll','majority','minority'].includes(question.type))continue;
   const order=question.options.map((_,index)=>index);
   for(let i=order.length-1;i>0;i--){
    const j=Math.floor(random()*(i+1));

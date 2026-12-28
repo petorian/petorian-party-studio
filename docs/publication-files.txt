@@ -98,6 +98,7 @@ src/server/starter-quiz.ts
 src/shared/contracts.ts
 src/shared/network-contracts.ts
 src/shared/question-intros.ts
+tests/answer-detail.test.ts
 tests/auto-reveal.test.ts
 tests/buzzer-queue.test.ts
 tests/checkpoints.test.ts

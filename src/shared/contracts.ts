@@ -9,6 +9,7 @@ export const QuestionTypes=['choice','buzzer','truefalse','multiple','text','num
 export const SubmissionValueSchema=z.custom<number|string|number[]>(value=>typeof value==='number'?Number.isFinite(value):typeof value==='string'?value.length<=300:Array.isArray(value)&&value.length<=6&&value.every(v=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=5));
 export type SubmissionValue=z.infer<typeof SubmissionValueSchema>;
 export const QuestionSchema=z.object({id:z.string(),round:z.string(),title:z.string().min(1).max(500),type:z.enum(QuestionTypes),options:z.array(z.string().min(1).max(300)).max(6).default([]),correct:z.number().int().min(0).default(0),seconds:z.number().min(1).max(300),base:z.number().min(0).max(100000),bonus:z.number().min(0).max(100000),media:MediaSchema.optional(),
+ shuffleAnswers:z.boolean().optional(),explanation:z.string().max(1000).optional(),answerImage:MediaSchema.refine(media=>media.kind==='image',{message:'Kies een afbeelding voor de antwoordonthulling.'}).optional(),
  correctValues:z.array(z.number().int().min(0).max(5)).max(6).optional(),accepted:z.array(z.string().trim().min(1).max(300)).max(30).optional(),manual:z.boolean().optional(),partial:z.boolean().optional(),numeric:z.object({answer:z.number().finite(),tolerance:z.number().finite().min(0).default(0),unit:z.string().max(24).default('')}).optional(),allowSelfVote:z.boolean().optional(),presentation:z.enum(['standard','pixel','blur','zoom']).optional(),template:z.enum([...QuestionTypes,'picture','music','sound','video','pixel','blur','zoom','odd','higherlower']).optional(),effect:z.object({strength:z.number().min(0).max(1),speed:z.number().min(0.25).max(3)}).optional(),memorySeconds:z.number().min(1).max(30).optional()
 }).superRefine((q,ctx)=>{
  const bad=(message:string)=>ctx.addIssue({code:'custom',message});
@@ -26,6 +27,7 @@ export const QuestionSchema=z.object({id:z.string(),round:z.string(),title:z.str
 export const QuizSchema=z.object({id:z.string(),title:z.string(),autoReveal:z.boolean().optional(),questions:z.array(QuestionSchema).min(1).max(200)});
 export type Quiz=z.infer<typeof QuizSchema>;
 export type Question=z.infer<typeof QuestionSchema>;
+export const questionMedia=(question:Question)=>[question.media,question.answerImage].filter((media):media is NonNullable<typeof media>=>!!media);
 export type Phase='LOBBY'|'QUESTION_PREVIEW'|'QUESTION_ARMED'|'QUESTION_ACTIVE'|'QUESTION_LOCKED'|'ANSWER_REVEAL'|'LEADERBOARD'|'PAUSED'|'FINISHED';
 export const JoinSchema=z.object({name:z.string().trim().min(1).max(24),avatar:z.string().max(8),code:z.string().length(6)});
 export const ActionSchema=z.object({id:z.string().uuid(),session:z.string().uuid(),round:z.string().uuid(),value:SubmissionValueSchema.optional()});

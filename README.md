@@ -6,7 +6,7 @@ Voor quizmakers die thuis, in een vereniging of op een evenement een eigen quiza
 
 De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstellen en inklappen. In Quizmaster toont het draaiboek miniaturen bij afbeeldingsvragen.
 
-Met **⇄ Husselen** boven de vragenlijst hussel je de vragen binnen hun rondes. Klik op **Bewaren** om die volgorde op te slaan. Je kunt vragen ook naar een andere plek of ronde slepen. De antwoordkeuzes worden per nieuwe spelavond automatisch gehusseld. Alle schermen gebruiken dezelfde volgorde en de juiste antwoorden verhuizen mee. Bij hervatten blijft de volgorde van die spelavond behouden.
+Met **⇄ Husselen** boven de vragenlijst hussel je de vragen binnen hun rondes. Klik op **Bewaren** om die volgorde op te slaan. Je kunt vragen ook naar een andere plek of ronde slepen. De antwoordkeuzes worden per nieuwe spelavond standaard gehusseld; je kunt dit per vraag uitzetten. Alle schermen gebruiken dezelfde volgorde en de juiste antwoorden verhuizen mee. Bij hervatten blijft de volgorde van die spelavond behouden.
 
 **+ Vraag** binnen een ronde plaatst de nieuwe vraag direct na de laatste vraag van die ronde. Bij slepen geeft een dunne invoeglijn aan waar de vraag tussenkomt. De bovenste helft van een kaart kiest de plek ervoor, de onderste helft de plek erachter. Klik op **Bewaren** om de volgorde vast te leggen.
 
@@ -55,3 +55,9 @@ De demo laat je de lobby openen, meerkeuze en volgordevragen insturen, antwoorde
 
 De broncode is beschikbaar onder de [PolyForm Noncommercial License 1.0.0](LICENSE) voor niet-commercieel gebruik. De afzonderlijke licenties van meegeleverde assets en dependencies blijven gelden.
 
+
+### Antwoordvolgorde en toelichting
+
+Vanaf 0.3.5 kies je per keuzevraag bij **Eigenschappen → Antwoorden husselen** of de antwoorden bij een nieuwe spelavond worden gehusseld. Standaard staat dit aan; uit behoudt de Studio-volgorde. Via **Quizinstellingen → Alles uitzetten / Alles aanzetten** pas je de keuze toe op alle bestaande vragen. Daarna kun je per vraag afwijken. Klik op **Bewaren** en start een nieuwe spelavond om de gewijzigde quiz te gebruiken. Rangschikvragen behouden hun eigen spelmechanisme.
+
+Onder de antwoorden vind je **Bij het juiste antwoord**. Voeg een uitleg, een afbeelding of beide toe. Afbeeldingen kun je uploaden (PNG, JPG, GIF, WebP; maximaal 50 MB) of via een HTTPS-afbeeldingslink toevoegen. Gebruik **Onthul antwoord** in de podiumpreview om het resultaat te bekijken. Uitleg en afbeelding verschijnen pas bij de onthulling op het podium. Lokale afbeeldingen en husselvoorkeuren gaan mee bij export/import via **.pquiz**; externe afbeeldingen blijven internet vereisen. Gebruik voor deze nieuwe velden versie 0.3.5 of hoger bij importeren.
