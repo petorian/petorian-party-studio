@@ -693,6 +693,11 @@ body #action-confirmation::backdrop { background: #0008; }
 body #action-confirmation .actions { justify-content: flex-end; }
 body #action-confirmation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+:is([data-theme="arcade"],[data-theme="pop"]) .host-live .desk-buzzers .is-turn {
+  background: color-mix(in srgb,var(--theme-accent) 15%,var(--theme-panel));
+  border-color: var(--theme-accent);
+}
+
 :is([data-theme="arcade"],[data-theme="pop"]) .host-shell .desk-popover {
   color: var(--theme-text);
   scrollbar-color: var(--theme-edge) transparent;

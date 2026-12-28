@@ -1,5 +1,5 @@
 import {confirmAction} from '/assets/confirm-action.js?v=review-3';
-import {createHostDesk} from '/assets/host-desk.js?v=review-8';
+import {createHostDesk} from '/assets/host-desk.js?v=buzzer-layout';
 import {openQuizLibrary} from '/assets/quiz-library-view.js?v=party-finale-23';
 import {embedPlaybackUrl} from '/assets/media-playback.js?v=review-7';
 import {avatars as avatar,avatarCatalog} from '/assets/avatars.js?v=navigation-16';
