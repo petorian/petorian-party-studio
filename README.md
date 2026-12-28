@@ -8,6 +8,8 @@ De lokale app heeft drie quizthema’s. In Studio kun je de zijpanelen verstelle
 
 Met **⇄ Husselen** boven de vragenlijst hussel je de vragen binnen hun rondes. Klik op **Bewaren** om die volgorde op te slaan. Je kunt vragen ook naar een andere plek of ronde slepen. De antwoordkeuzes worden per nieuwe spelavond automatisch gehusseld. Alle schermen gebruiken dezelfde volgorde en de juiste antwoorden verhuizen mee. Bij hervatten blijft de volgorde van die spelavond behouden.
 
+**+ Vraag** binnen een ronde plaatst de nieuwe vraag direct na de laatste vraag van die ronde. Bij slepen geeft een dunne invoeglijn aan waar de vraag tussenkomt. De bovenste helft van een kaart kiest de plek ervoor, de onderste helft de plek erachter. Klik op **Bewaren** om de volgorde vast te leggen.
+
 ## Lokaal draaien
 
 Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.

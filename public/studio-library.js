@@ -11,7 +11,33 @@ export function showTypeLibrary(root,{escape,onChoose,selected}){
 }
 export function moveQuestion(questions,source,target,round){
  if(!Number.isInteger(source)||!Number.isInteger(target)||source<0||source>=questions.length||target<0||target>questions.length)return false;
+ if(questions[source].round===round&&(target===source||target===source+1))return false;
  const [q]=questions.splice(source,1);q.round=round;questions.splice(target-(source<target?1:0),0,q);return true;
+}
+
+export function groupQuestionsByRound(questions){
+ const groups=new Map();
+ for(const question of questions){
+  if(!groups.has(question.round))groups.set(question.round,[]);
+  groups.get(question.round).push(question);
+ }
+ const ordered=[...groups.values()].flat();
+ if(ordered.every((question,index)=>question===questions[index]))return false;
+ questions.splice(0,questions.length,...ordered);
+ return true;
+}
+
+export function insertQuestion(questions,question){
+ groupQuestionsByRound(questions);
+ const last=questions.findLastIndex(item=>item.round===question.round);
+ const index=last<0?questions.length:last+1;
+ questions.splice(index,0,question);
+ return index;
+}
+
+export function questionDropIndex(items,pointerY){
+ const next=items.find(item=>pointerY<item.top+item.height/2);
+ return next?next.index:items.length?items[items.length-1].index+1:0;
 }
 
 export function shuffleQuestions(questions,random=Math.random){

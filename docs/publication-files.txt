@@ -124,6 +124,7 @@ tests/server.test.ts
 tests/sessions.test.ts
 tests/stage-presentation.test.ts
 tests/studio-preview.test.ts
+tests/studio-question-order.test.ts
 tests/timing.test.ts
 tests/type-intros.test.ts
 tests/type-privacy.test.ts

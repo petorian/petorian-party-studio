@@ -227,6 +227,25 @@
 
 .studio-shell .studio-outline-tools { flex-wrap: wrap; }
 .studio-shell #shuffle-questions { white-space: nowrap; }
+
+.studio-shell :is(.question-tile,.round-add).drop-before::before,
+.studio-shell :is(.question-tile,.round-add).drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  z-index: 20;
+  pointer-events: none;
+}
+.studio-shell .drop-before::before { top: -5px; }
+.studio-shell .drop-after::after { bottom: -5px; }
+.studio-shell [data-outline="rows"] .drop-before::before { top: -3px; }
+.studio-shell [data-outline="rows"] .drop-after::after { bottom: -3px; }
+.studio-shell .round-add { position: relative; }
+.studio-shell .question-thumbnail.is-dragging { opacity: .45; }
 .studio-presets button {
   min-height: 28px;
   padding: 3px 8px;

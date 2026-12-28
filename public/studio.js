@@ -1,6 +1,6 @@
 import {confirmAction} from './confirm-action.js?v=review-3';
 import {attachPreview} from './studio-preview.js?v=studio-layout-1';
-import {showTypeLibrary,typeInfo,moveQuestion,shuffleQuestions} from './studio-library.js?v=shuffle-questions';
+import {showTypeLibrary,typeInfo,moveQuestion,shuffleQuestions,groupQuestionsByRound,insertQuestion,questionDropIndex} from './studio-library.js?v=question-insertion';
 import {questionTypes} from './question-ui.js?v=navigation-16';
 import {templates,templateLabel,editorFields,scoreFields,presetField,bindEditorFields,configureType} from './question-editor.js?v=review-6';
 export function mediaFromLink(value){
@@ -128,7 +128,14 @@ export async function openStudio(root,{uuid,escape,notice}){
  const updatePreview=()=>preview?.update();
  const setBusy=value=>{busy=value;if(value){busyControls=[...root.querySelectorAll('button,input,textarea,select')].map(element=>[element,element.disabled]);busyControls.forEach(([element])=>element.disabled=true);}else{busyControls.forEach(([element,disabled])=>{if(element.isConnected)element.disabled=disabled;});busyControls=[];}};
  const render=()=>{
- const previewRatio=root.querySelector('.creative-workspace')?.dataset.previewRatio||'';const outlineScroll=root.querySelector('.round-panel')?.scrollTop||0;const q=quiz.questions[selected];if(q.type==='ranking')q.correctValues=q.options.map((_,i)=>i);const rounds=[...new Set(quiz.questions.map(q=>q.round).filter(Boolean))];
+ const previewRatio=root.querySelector('.creative-workspace')?.dataset.previewRatio||'';const outlineScroll=root.querySelector('.round-panel')?.scrollTop||0;
+ const activeId=quiz.questions[selected].id;
+ if(groupQuestionsByRound(quiz.questions)){
+  selected=quiz.questions.findIndex(question=>question.id===activeId);
+  dirty=true;
+  message='Volgorde per ronde hersteld · nog niet bewaard';
+ }
+ const q=quiz.questions[selected];if(q.type==='ranking')q.correctValues=q.options.map((_,i)=>i);const rounds=[...new Set(quiz.questions.map(q=>q.round).filter(Boolean))];
  const info=typeInfo(q);preview?.dispose();
  root.innerHTML=`<div class="studio-toolbar"><a class="back-library" href="/studio">← Mijn quizzen</a><div class="studio-brand"><div><b>Quiz bewerken</b><span id="quiz-settings-name">${escape(quiz.title)}</span></div></div><div class="studio-toolbar-actions"><span id="save-status" role="status">${escape(message||(dirty?'Niet bewaard':'Klaar om te bewerken'))}</span><button id="quiz-settings-button" aria-label="Quizinstellingen">⚙ Quiz</button><button id="save-quiz">Bewaren</button><button class="primary" id="start-quiz">Bewaren en starten →</button></div></div>
  <div class="creative-workspace" data-preview-ratio="${previewRatio}">
@@ -192,7 +199,7 @@ export async function openStudio(root,{uuid,escape,notice}){
     field.dispatchEvent(new Event('input',{bubbles:true}));
    });
   }
- const addQuestion=(round=q.round)=>{if(quiz.questions.length>=200){notice('Een quiz heeft maximaal 200 vragen.');return;}showTypeLibrary(root,{escape,onChoose:type=>{const added=emptyQuestion(round);configureType(added,type);quiz.questions.push(added);selected=quiz.questions.length-1;collapsedRounds.delete(round);if(layout.mode==='test'){layout.mode='combined';rememberLayout();}dirty=true;render();byId('question-title').focus();}});};
+ const addQuestion=(round=q.round)=>{if(quiz.questions.length>=200){notice('Een quiz heeft maximaal 200 vragen.');return;}showTypeLibrary(root,{escape,onChoose:type=>{const added=emptyQuestion(round);configureType(added,type);selected=insertQuestion(quiz.questions,added);collapsedRounds.delete(round);if(layout.mode==='test'){layout.mode='combined';rememberLayout();}dirty=true;render();byId('question-title').focus();}});};
  root.querySelectorAll('[data-add-round]').forEach(b=>b.onclick=()=>addQuestion(b.dataset.addRound));
  byId('studio-add-question').onclick=()=>addQuestion();
   byId('next-question').onclick=()=>{if(selected<quiz.questions.length-1){selected++;render();}else addQuestion();};
@@ -213,8 +220,65 @@ export async function openStudio(root,{uuid,escape,notice}){
  byId('media-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>50*1024*1024){notice('Kies een bestand van maximaal 50 MB.');return;}setBusy(true);try{q.media=await api('/api/media',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});dirty=true;message='Media toegevoegd. Bewaar je quiz.';}catch(error){notice(error.message);}finally{busy=false;render();}};
  byId('add-media-link').onclick=()=>{try{q.media=mediaFromLink(byId('media-link').value);dirty=true;render();}catch(error){notice(error.message);}};
  if(byId('remove-media'))byId('remove-media').onclick=()=>{delete q.media;dirty=true;render();};
- root.querySelectorAll('.studio-round').forEach(d=>{d.ontoggle=()=>d.open?collapsedRounds.delete(d.dataset.round):collapsedRounds.add(d.dataset.round);d.ondragover=e=>{e.preventDefault();d.classList.add('drop-target');};d.ondragleave=()=>d.classList.remove('drop-target');d.ondrop=e=>{e.preventDefault();e.stopPropagation();const dragged=e.dataTransfer.getData('text/plain');if(!/^\d+$/.test(dragged))return;const source=Number(dragged),targetButton=e.target.closest('[data-question]'),target=targetButton?Number(targetButton.dataset.question):quiz.questions.reduce((last,item,i)=>item.round===d.dataset.round?i+1:last,quiz.questions.length),active=q.id;if(moveQuestion(quiz.questions,source,target,d.dataset.round)){selected=quiz.questions.findIndex(item=>item.id===active);dirty=true;render();}};});
- root.querySelectorAll('[data-question]').forEach(b=>b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.question);e.dataTransfer.effectAllowed='move';});
+ let draggedQuestion=null,dropTarget=null;
+ const clearDropTarget=()=>{
+  root.querySelectorAll('.drop-before,.drop-after').forEach(element=>element.classList.remove('drop-before','drop-after'));
+  dropTarget=null;
+ };
+ const showDropTarget=(round,pointerY)=>{
+  clearDropTarget();
+  const tiles=[...round.querySelectorAll('.question-tile')];
+  const items=tiles.map(tile=>{
+   const box=tile.getBoundingClientRect();
+   return {index:Number(tile.querySelector('[data-question]').dataset.question),top:box.top,height:box.height};
+  });
+  const index=questionDropIndex(items,pointerY);
+  const next=tiles.find(tile=>Number(tile.querySelector('[data-question]').dataset.question)===index);
+  const marker=next||tiles.at(-1)||round.querySelector('[data-add-round]');
+  marker.classList.add(next||!tiles.length?'drop-before':'drop-after');
+  dropTarget={index:items.length?index:quiz.questions.length,round:round.dataset.round};
+ };
+ root.querySelectorAll('.studio-round').forEach(round=>{
+  round.ontoggle=()=>round.open?collapsedRounds.delete(round.dataset.round):collapsedRounds.add(round.dataset.round);
+  round.ondragover=e=>{
+   if(draggedQuestion===null)return;
+   e.preventDefault();
+   e.dataTransfer.dropEffect='move';
+   if(!round.open){round.open=true;collapsedRounds.delete(round.dataset.round);}
+   showDropTarget(round,e.clientY);
+  };
+  round.ondragleave=e=>{
+   if(!(e.relatedTarget instanceof Node)||!round.contains(e.relatedTarget))clearDropTarget();
+  };
+  round.ondrop=e=>{
+   if(draggedQuestion===null)return;
+   e.preventDefault();
+   e.stopPropagation();
+   showDropTarget(round,e.clientY);
+   const source=draggedQuestion,target=dropTarget,active=q.id;
+   clearDropTarget();
+   draggedQuestion=null;
+   if(moveQuestion(quiz.questions,source,target.index,target.round)){
+    selected=quiz.questions.findIndex(question=>question.id===active);
+    dirty=true;
+    message='';
+    render();
+   }
+  };
+ });
+ root.querySelectorAll('[data-question]').forEach(button=>{
+  button.ondragstart=e=>{
+   draggedQuestion=Number(button.dataset.question);
+   e.dataTransfer.setData('text/plain',button.dataset.question);
+   e.dataTransfer.effectAllowed='move';
+   button.classList.add('is-dragging');
+  };
+  button.ondragend=()=>{
+   draggedQuestion=null;
+   clearDropTarget();
+   button.classList.remove('is-dragging');
+  };
+ });
  const removeQuestion=async index=>{if(quiz.questions.length<2||!await confirmAction({title:'Deze vraag verwijderen?',text:'De vraag wordt uit je quiz gehaald.',label:'Vraag verwijderen'}))return;quiz.questions.splice(index,1);selected=Math.min(selected>index?selected-1:selected,quiz.questions.length-1);dirty=true;render();};
  const duplicateQuestion=index=>{if(quiz.questions.length>=200){notice('Een quiz heeft maximaal 200 vragen.');return;}const copy=structuredClone(quiz.questions[index]);copy.id=uuid();quiz.questions.splice(index+1,0,copy);selected=index+1;dirty=true;render();};
  root.querySelectorAll('[data-duplicate-question]').forEach(b=>b.onclick=()=>duplicateQuestion(Number(b.dataset.duplicateQuestion)));
