@@ -5,8 +5,7 @@ const repo=process.env.GITHUB_REPOSITORY||'petorian/petorian-party-studio';
 if(!/^[a-z\d][a-z\d-]*\/[a-z\d_.-]+$/i.test(repo))throw Error('Ongeldige GitHub-repository');
 const [owner,name]=repo.split('/');
 const base=`https://${owner.toLowerCase()}.github.io/${name}/`;
-// The release page is stable while each ZIP carries its own version.
-const windowsDownload=`https://github.com/${repo}/releases/latest`;
+// Windows downloads remain suspended until the security review is complete.
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 await mkdir('_site/demo/shared',{recursive:true});
 for(const name of ['index.html','demo/index.html','docs/index.html']){
@@ -17,7 +16,6 @@ for(const name of ['index.html','demo/index.html','docs/index.html']){
   const title=name==='index.html'?'Party Studio':page==='demo/'?'Quizdemo | Party Studio':'Handleiding | Party Studio';
   const meta=`<link rel="icon" href="${icon}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:image" content="${base}social-preview.png"><meta property="og:image:alt" content="Party Studio met de drie quizrollen"><meta name="twitter:card" content="summary_large_image">`;
   const html=(await readFile('site/'+name,'utf8')).replaceAll('__REPO_URL__','https://github.com/'+repo)
-    .replaceAll('__WINDOWS_DOWNLOAD__',windowsDownload)
     .replaceAll('__APP_VERSION__',version)
     .replace('__QUESTION_TYPE_COUNT__',String(questionTypeCount))
     .replace('<!-- metadata -->',meta)
