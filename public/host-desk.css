@@ -317,3 +317,11 @@
     margin-bottom: 6px;
   }
 }
+.host-shell button.desk-cue[data-cue-results] { width:100%; text-align:left; font-weight:inherit; white-space:normal; }
+.host-shell button.desk-cue[data-cue-results]:hover { border-color:var(--accent); }
+.host-shell .host-results-dialog { width:min(760px,94vw); max-height:88dvh; overflow:auto; background:var(--theme-panel,var(--panel)); color:var(--theme-text,inherit); border-color:var(--line); }
+.host-results-dialog .desk-stage-title { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.host-results-dialog .desk-stage-title h2 { font-size:1.2rem; color:inherit; text-transform:none; margin:0; }
+.host-result-content { margin-top:14px; }
+.host-result-content .table-scroll { overflow:auto; max-height:52dvh; }
+.host-result-content td { overflow-wrap:anywhere; }

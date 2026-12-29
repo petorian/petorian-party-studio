@@ -31,7 +31,7 @@ export const questionMedia=(question:Question)=>[question.media,question.answerI
 export type Phase='LOBBY'|'QUESTION_PREVIEW'|'QUESTION_ARMED'|'QUESTION_ACTIVE'|'QUESTION_LOCKED'|'ANSWER_REVEAL'|'LEADERBOARD'|'PAUSED'|'FINISHED';
 export const JoinSchema=z.object({name:z.string().trim().min(1).max(24),avatar:z.string().max(8),code:z.string().length(6)});
 export const ActionSchema=z.object({id:z.string().uuid(),session:z.string().uuid(),round:z.string().uuid(),value:SubmissionValueSchema.optional()});
-export const CommandSchema=z.object({id:z.string().uuid(),action:z.enum(['finaleStart','finaleSkip','finaleBoard','typeIntros','buzzerMode','newGame','preview','arm','start','pause','resume','addTime','lock','reveal','next','leaderboard','finish','lobbyLock','judge','reopen']),enabled:z.boolean().optional(),mode:z.enum(['first','queue']).optional(),player:z.string().optional(),correct:z.boolean().optional()});
+export const CommandSchema=z.object({id:z.string().uuid(),action:z.enum(['finaleStart','finaleSkip','finaleBoard','typeIntros','buzzerMode','newGame','preview','arm','start','pause','resume','addTime','lock','reveal','next','skipQuestion','invalidateQuestion','leaderboard','finish','lobbyLock','judge','reopen']),round:z.string().uuid().optional(),enabled:z.boolean().optional(),mode:z.enum(['first','queue']).optional(),player:z.string().optional(),correct:z.boolean().optional()});
 export type Action=z.infer<typeof ActionSchema>;
 export type Command=z.infer<typeof CommandSchema>;
 export type Ack={ok:boolean;error?:string;[key:string]:unknown};

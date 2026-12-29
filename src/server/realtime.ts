@@ -1,4 +1,5 @@
 import {isIP} from 'node:net';
+import {reviewQuestion} from './question-results.js';
 import { ActionSchema, CommandSchema } from '../shared/contracts.js';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { Engine, now } from './engine.js';
@@ -86,6 +87,12 @@ export function attachRealtime(server: HttpServer, engine = new Engine(starterQu
       if(t-windowStart>=1000){windowStart=t;count=0;}
       return ++count<=10;
     };
+    socket.on('host:question-results',(id,ack)=>{
+      if(typeof ack!=='function')return;
+      if(role!=='host'||!allowed()||typeof id!=='string'||id.length>1024)return ack({ok:false,error:'Niet toegestaan.'});
+      const result=reviewQuestion(engine,id);
+      ack(result?{ok:true,result}:{ok:false,error:'Voor deze vraag zijn geen resultaten beschikbaar.'});
+    });
     socket.on('host:command',(payload,ack)=>{
       if(typeof ack!=='function')return;
       if(role!=='host'||!allowed())return ack({ok:false,error:'Niet toegestaan of te veel berichten'});

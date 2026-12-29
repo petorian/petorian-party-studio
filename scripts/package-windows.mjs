@@ -24,6 +24,7 @@ try{
  await mkdir(join(root,'data','quizzes'),{recursive:true});await writeFile(join(root,'data','quizzes','demo.json'),JSON.stringify(starterQuiz,null,2));
  await writeFile(join(root,'BUILD.json'),JSON.stringify({product:pkg.name,version:pkg.version,platform:'windows',arch:process.arch,node:process.version,builtAt:new Date().toISOString(),includesUserData:false},null,2));
  run('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Compress-Archive -LiteralPath $env:PPS_PACKAGE_ROOT -DestinationPath $env:PPS_PACKAGE_ZIP -CompressionLevel Optimal -Force"],{env:{...process.env,PPS_PACKAGE_ROOT:root,PPS_PACKAGE_ZIP:zip}});
+ run('powershell.exe',['-NoProfile','-NonInteractive','-File',join(workspace,'scripts','verify-windows-package.ps1'),'-Archive',zip]);
  const bytes=await readFile(zip),hash=createHash('sha256').update(bytes).digest('hex');await writeFile(zip+'.sha256',hash+'  '+zip.split(/[\\/]/).at(-1)+'\n');
  console.log(`Pakket: ${zip}\nGrootte: ${(bytes.length/1024/1024).toFixed(1)} MB\nSHA256: ${hash}`);
 }finally{

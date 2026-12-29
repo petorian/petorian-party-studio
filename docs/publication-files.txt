@@ -62,6 +62,7 @@ scripts/build-site.mjs
 scripts/build-stage-demo.mjs
 scripts/package-windows.mjs
 scripts/test-portable.mjs
+scripts/verify-windows-package.ps1
 site/demo/demo.js
 site/demo/index.html
 site/docs/index.html
@@ -88,6 +89,7 @@ src/server/library.ts
 src/server/media.ts
 src/server/network.ts
 src/server/preview.ts
+src/server/question-results.ts
 src/server/quiz-order.ts
 src/server/quiz-package.ts
 src/server/realtime.ts
@@ -116,6 +118,7 @@ tests/media-playback.test.ts
 tests/media.test.ts
 tests/network.test.ts
 tests/player-draft.test.ts
+tests/question-results.test.ts
 tests/question-types.test.ts
 tests/quiz-library-management.test.ts
 tests/quiz-order.test.ts

@@ -48,7 +48,11 @@ try{
  assert.equal((await player.timeout(3000).emitWithAck('player:answer',{id:randomUUID(),session:joined.state.session,round:joined.state.round,value:host.initialState.question.correct})).ok,true);
  await stop();
  const checkpoint=JSON.parse(await readFile(join(root,'data','sessions','current.json'),'utf8'));assert.equal(checkpoint.players[0].name,'Portable speler');assert.ok(checkpoint.players[0].score>=500);
- await start();const returning=await connect('player');const restored=await returning.timeout(3000).emitWithAck('player:reconnect',{id:joined.player.id,token:joined.token});assert.equal(restored.ok,true);assert.equal(restored.player.id,joined.player.id);await stop();
+ await start();const returning=await connect('player');const restored=await returning.timeout(3000).emitWithAck('player:reconnect',{id:joined.player.id,token:joined.token});assert.equal(restored.ok,true);assert.equal(restored.player.id,joined.player.id);
+ const nextToken=(await(await fetch(base+'/api/host-session',{method:'POST'})).json()).token,returningHost=await connect('host',nextToken);
+ const result=await returningHost.timeout(3000).emitWithAck('host:question-results',quiz.questions[0].id);assert.equal(result.ok,true);assert.equal(result.result.rows[0].correct,true);assert.equal(result.result.rows[0].points,checkpoint.players[0].score);
+ assert.equal((await returning.timeout(3000).emitWithAck('host:question-results',quiz.questions[0].id)).ok,false);
+ await stop();
  console.log('Portable ZIP geslaagd: geïsoleerd uitpakken, gebundelde runtime zonder Node/npm in PATH, pagina’s/audio, quizopslag, WebSocket-deelname, antwoord/scoring, Enter-afsluiting en sessieherstel.');
 }finally{
  sockets.forEach(s=>s.disconnect());if(launcher){launcher.stdin.write('\n');await Promise.race([exited,new Promise(r=>setTimeout(r,6000))]);if(launcher.exitCode===null)spawnSync('taskkill.exe',['/PID',String(launcher.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});}

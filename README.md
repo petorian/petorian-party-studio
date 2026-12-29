@@ -67,3 +67,9 @@ Onder de antwoorden vind je **Bij het juiste antwoord**. Voeg een uitleg, een af
 In **Quizinstellingen** hebben **Antwoord onthullen** en **Antwoorden husselen** dezelfde bediening. De husselkeuze toont automatisch **Verschilt per vraag** zodra keuzevragen verschillende instellingen hebben. De telling geeft aan bij hoeveel keuzevragen husselen aan staat. Een keuze voor alle vragen past alleen de bestaande keuzevragen aan; nieuwe vragen beginnen standaard met husselen aan.
 
 Klik op **⋮ naast een rondenaam** om **Naam wijzigen**, **Omhoog verplaatsen** of **Omlaag verplaatsen** te kiezen. Dit werkt ook bij ingeklapte rondes. Een nieuwe naam geldt voor alle vragen in de ronde; een reeds gebruikte rondenaam wordt geweigerd. Verplaatsen neemt de hele ronde mee en behoudt de onderlinge vraagvolgorde. Vraagnummering en de geselecteerde vraag worden bijgewerkt. Klik op **Bewaren** om wijzigingen vast te leggen; een al lopende spelavond verandert hierdoor niet.
+
+### Quizresultaten en vraagacties
+
+Klik op een afgeronde vraag in het draaiboek van Quizmaster of kies na afloop **Bekijk resultaten**. Per vraag zie je het ingestuurde antwoord, de beoordeling en de punten. Anonieme inzendingen blijven afgeschermd. De quiz blijft tijdens het bekijken op de actuele vraag. Als spelhistorie aanstaat, worden de resultaten na afloop lokaal opgeslagen in `data/results`.
+
+Met **⋮ Vraagacties → Vraag overslaan** ga je vóór de start door naar de volgende vraag. Is de vraag al gestart en nog niet onthuld, kies dan **Vraag ongeldig verklaren** en bevestig. Inzendingen blijven beschikbaar, de vraag telt voor niemand mee en eventuele buzzerpunten voor die vraag worden teruggedraaid.

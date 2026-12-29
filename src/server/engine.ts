@@ -1,5 +1,6 @@
 import {questionIntro,questionIntroKey} from '../shared/question-intros.js';
 import {validateAnswer,evaluateAnswer,solution,answerLabel,type RegisteredAnswer} from './answer-mechanisms.js';
+import {lastQuestionRecord,questionHistory,recordQuestion} from './question-results.js';
 import {stagePresentation} from './stage-presentation.js';
 import {buzzerOrder,nextBuzzerGroup} from './buzzer.js';
 import {shuffleQuizAnswers} from './quiz-order.js';
@@ -32,7 +33,7 @@ export class Engine extends EventEmitter{
    const verdict=this.question.type==='text'&&this.question.manual?{fraction:r.isCorrect?1:0,correct:r.isCorrect}:evaluateAnswer(this.question,r.value,{player:id,players:new Set(this.players.keys()),answers:this.answers});
    r.fraction=verdict.fraction;r.isCorrect=verdict.correct;r.points=Math.round((this.question.base+(['vote','word','majority','minority','estimate'].includes(this.question.type)?0:this.question.bonus*Math.max(0,Math.min(1,r.at/this.duration))))*verdict.fraction);this.players.get(id)!.score+=r.points;
   }}
-  this.history.push({round:this.round,question:this.question.id,participants:new Set([...this.participants,...this.answers.keys(),...this.buzzes.keys()]).size,answers:[...this.answers],buzzes:[...this.buzzes]});this.phase='ANSWER_REVEAL';
+  this.history.push(recordQuestion(this));this.phase='ANSWER_REVEAL';
  }
  completeIfAnswered(){
   if(this.phase!=='QUESTION_ACTIVE'||!this.participants.size)return;
@@ -59,11 +60,29 @@ export class Engine extends EventEmitter{
  if(a==='reveal'){requirePhase('QUESTION_LOCKED');this.revealQuestion();}
  if(a==='judge'&&this.question.type==='text'&&!this.question.manual)throw Error('Deze vraag wordt automatisch beoordeeld.');
  if(a==='judge'&&this.question.type==='text'&&this.question.manual){requirePhase('QUESTION_LOCKED');if(!c.player||typeof c.correct!=='boolean'||!this.answers.has(c.player)||this.judged.has(c.player))throw Error('Kies een nog niet beoordeeld antwoord.');this.judged.add(c.player);this.answers.get(c.player)!.isCorrect=c.correct;if(this.autoReveal&&this.judged.size===this.answers.size)this.revealQuestion();}
- if(a==='judge'&&this.question.type!=='text'){requirePhase('QUESTION_LOCKED');if(this.question.type!=='buzzer'||!c.player||typeof c.correct!=='boolean'||!this.ties.includes(c.player)||this.judged.has(c.player))throw Error('Kies iemand die nu aan de beurt is en nog niet beoordeeld is.');this.judged.add(c.player);const p=this.players.get(c.player)!;const points=c.correct?this.question.base:0;p.score+=points;this.history.push({round:this.round,player:p.id,points,correct:c.correct,manual:true});if(c.correct)this.buzzerSolved=true;if(!this.buzzerSolved&&this.ties.every(id=>this.judged.has(id)))this.ties=nextBuzzerGroup(this.buzzes,this.judged,this.tieWindow);if(this.autoReveal&&(!this.ties.length||this.ties.every(id=>this.judged.has(id))))this.revealQuestion();}
- if(a==='reopen'){requirePhase('QUESTION_LOCKED');if(this.question.type!=='buzzer')throw Error('Alleen buzzer');clearTimeout(this.tieTimer);this.ties=[];this.buzzes.clear();this.buzzerSolved=false;this.round=randomUUID();this.started=now();this.deadline=this.started+this.question.seconds*1000;this.phase='QUESTION_ACTIVE';this.schedule();}
- if(a==='next'){requirePhase('ANSWER_REVEAL','LEADERBOARD');if(this.index+1>=this.quiz.questions.length)this.phase='FINISHED';else{this.index++;this.participants.clear();this.round=randomUUID();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.phase='QUESTION_PREVIEW';}}
+ if(a==='judge'&&this.question.type!=='text'){requirePhase('QUESTION_LOCKED');if(this.question.type!=='buzzer'||!c.player||typeof c.correct!=='boolean'||!this.ties.includes(c.player)||this.judged.has(c.player))throw Error('Kies iemand die nu aan de beurt is en nog niet beoordeeld is.');this.judged.add(c.player);const p=this.players.get(c.player)!;const points=c.correct?this.question.base:0;p.score+=points;this.history.push({round:this.round,question:this.question.id,player:p.id,points,correct:c.correct,manual:true});if(c.correct)this.buzzerSolved=true;if(!this.buzzerSolved&&this.ties.every(id=>this.judged.has(id)))this.ties=nextBuzzerGroup(this.buzzes,this.judged,this.tieWindow);if(this.autoReveal&&(!this.ties.length||this.ties.every(id=>this.judged.has(id))))this.revealQuestion();}
+ if(a==='reopen'){requirePhase('QUESTION_LOCKED');if(this.question.type!=='buzzer')throw Error('Alleen buzzer');clearTimeout(this.tieTimer);this.history.push({question:this.question.id,buzzes:[...this.buzzes]});this.ties=[];this.buzzes.clear();this.buzzerSolved=false;this.round=randomUUID();this.started=now();this.deadline=this.started+this.question.seconds*1000;this.phase='QUESTION_ACTIVE';this.schedule();}
+ if(a==='skipQuestion'||a==='invalidateQuestion'){
+  if(c.round!==this.round)throw Error('Deze vraag is inmiddels voorbij.');
+  if(a==='skipQuestion')requirePhase('QUESTION_PREVIEW','QUESTION_ARMED');
+  else requirePhase('QUESTION_ACTIVE','PAUSED','QUESTION_LOCKED');
+  if(a==='invalidateQuestion'){
+   // Buzzers can award points before the reveal, including across reopened attempts.
+   const history=questionHistory(this.history);
+   const prior=lastQuestionRecord(history);
+   for(const row of history.slice(prior+1))if(row.manual&&row.player&&!row.voided){
+    const player=this.players.get(row.player);
+    if(player)player.score-=row.points??0;
+    row.voided=true;
+   }
+  }
+  this.history.push(recordQuestion(this,a==='skipQuestion'?'skipped':'invalid'));
+  clearTimeout(this.timer);clearTimeout(this.tieTimer);
+  this.deadline=0;this.remaining=0;this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;
+ }
+ if(a==='next'||a==='skipQuestion'||a==='invalidateQuestion'){if(a==='next')requirePhase('ANSWER_REVEAL','LEADERBOARD');if(this.index+1>=this.quiz.questions.length)this.phase='FINISHED';else{this.index++;this.participants.clear();this.round=randomUUID();this.answers.clear();this.buzzes.clear();this.ties=[];this.judged.clear();this.buzzerSolved=false;this.phase='QUESTION_PREVIEW';}}
  if(a==='leaderboard'){requirePhase('ANSWER_REVEAL');this.phase='LEADERBOARD';}
- if(a==='finish'){clearTimeout(this.timer);clearTimeout(this.tieTimer);this.phase='FINISHED';}
+ if(a==='finish'){if(['QUESTION_ACTIVE','PAUSED','QUESTION_LOCKED'].includes(this.phase))this.history.push(recordQuestion(this,'unfinished'));clearTimeout(this.timer);clearTimeout(this.tieTimer);this.phase='FINISHED';}
  if(a==='lobbyLock'){if(this.phase==='FINISHED')throw Error('Deze quiz is afgelopen.');this.locked=!this.locked;}
  if(this.phase==='FINISHED'&&!wasFinished){clearTimeout(this.finaleTimer);this.finale={mode:'ready',runId:randomUUID(),startedAt:0};}
  if(a==='newGame'){clearTimeout(this.finaleTimer);this.finale={mode:'ready',runId:randomUUID(),startedAt:0};}
@@ -86,7 +105,11 @@ export class Engine extends EventEmitter{
  }
  hostDistribution(){const counts=this.question.options.map(()=>0);if(['choice','truefalse','multiple'].includes(this.question.type))for(const answer of this.answers.values())for(const value of Array.isArray(answer.value)?answer.value:[answer.value])if(typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<counts.length)counts[value]++;return counts;}
  hostBuzzOrder(){return this.buzzerOrder().map(b=>({...b,reactionMs:Math.max(0,this.buzzes.get(b.id)!-this.started)}));}
- snapshot(host=false,includeMedia=false){const q=this.question,finalResults=this.phase==='FINISHED'?stagePresentation(this).standings?.map(p=>({id:p.id,rank:p.rank,score:p.score,correctAnswers:p.correctAnswers})):undefined;return {instance:this.instance,session:this.session,code:this.code,seq:this.seq,title:this.quiz.title,lobbyOpen:this.lobbyOpen,quizId:this.quiz.id,autoReveal:this.autoReveal,typeIntro:this.typeIntro,...(this.phase==='FINISHED'?{finale:this.finaleSnapshot(),finalResults}:{}),phase:this.phase,index:this.index,total:this.quiz.questions.length,round:this.round,locked:this.locked,remaining:['PAUSED','QUESTION_LOCKED','ANSWER_REVEAL'].includes(this.phase)?this.remaining:Math.max(0,this.deadline-now()),deadline:this.deadline,serverNow:now(),question:!host && ['LOBBY','QUESTION_PREVIEW','QUESTION_ARMED'].includes(this.phase) ? undefined : {id:q.id,round:q.round,title:q.title,type:q.type,options:q.options,unit:q.numeric?.unit,manual:q.manual,partial:q.partial,allowSelfVote:q.allowSelfVote,...(includeMedia||host?{presentation:q.presentation,effect:q.effect,memorySeconds:q.memorySeconds}:{}),...(host||includeMedia?{media:q.media}:{}),...(host||['ANSWER_REVEAL','LEADERBOARD','FINISHED'].includes(this.phase)?{correct:q.correct,solution:solution(q),solutionLabel:answerLabel(q,solution(q),this.players),correctValues:q.correctValues,...(host||includeMedia?{explanation:q.explanation,answerImage:q.answerImage}:{})}: {})},players:[...this.players.values()].map(({token,...p})=>p).sort((a,b)=>b.score-a.score),answerCount:this.answers.size,buzzCount:this.buzzes.size,ties:this.ties,buzzerMode:this.buzzerMode,buzzerSolved:this.buzzerSolved,judged:[...this.judged],...(includeMedia||host?{stageData:stagePresentation(this)}:{}),...(host?{explainTypes:this.explainTypes,review:this.answerReview(),distribution:this.hostDistribution(),buzzOrder:this.hostBuzzOrder(),rundown:this.quiz.questions.map(q=>({id:q.id,title:q.title,round:q.round,type:q.type})),next:this.quiz.questions[this.index+1]?.title}: {})};}
+ questionRundown(){
+  const completed=new Map(questionHistory(this.history).filter(row=>row.question&&Array.isArray(row.answers)).map(row=>[row.question,row.status??'played']));
+  return this.quiz.questions.map(q=>({id:q.id,title:q.title,round:q.round,type:q.type,status:completed.get(q.id)}));
+ }
+ snapshot(host=false,includeMedia=false){const q=this.question,finalResults=this.phase==='FINISHED'?stagePresentation(this).standings?.map(p=>({id:p.id,rank:p.rank,score:p.score,correctAnswers:p.correctAnswers})):undefined;return {instance:this.instance,session:this.session,code:this.code,seq:this.seq,title:this.quiz.title,lobbyOpen:this.lobbyOpen,quizId:this.quiz.id,autoReveal:this.autoReveal,typeIntro:this.typeIntro,...(this.phase==='FINISHED'?{finale:this.finaleSnapshot(),finalResults}:{}),phase:this.phase,index:this.index,total:this.quiz.questions.length,round:this.round,locked:this.locked,remaining:['PAUSED','QUESTION_LOCKED','ANSWER_REVEAL'].includes(this.phase)?this.remaining:Math.max(0,this.deadline-now()),deadline:this.deadline,serverNow:now(),question:!host && ['LOBBY','QUESTION_PREVIEW','QUESTION_ARMED'].includes(this.phase) ? undefined : {id:q.id,round:q.round,title:q.title,type:q.type,options:q.options,unit:q.numeric?.unit,manual:q.manual,partial:q.partial,allowSelfVote:q.allowSelfVote,...(includeMedia||host?{presentation:q.presentation,effect:q.effect,memorySeconds:q.memorySeconds}:{}),...(host||includeMedia?{media:q.media}:{}),...(host||['ANSWER_REVEAL','LEADERBOARD','FINISHED'].includes(this.phase)?{correct:q.correct,solution:solution(q),solutionLabel:answerLabel(q,solution(q),this.players),correctValues:q.correctValues,...(host||includeMedia?{explanation:q.explanation,answerImage:q.answerImage}:{})}: {})},players:[...this.players.values()].map(({token,...p})=>p).sort((a,b)=>b.score-a.score),answerCount:this.answers.size,buzzCount:this.buzzes.size,ties:this.ties,buzzerMode:this.buzzerMode,buzzerSolved:this.buzzerSolved,judged:[...this.judged],...(includeMedia||host?{stageData:stagePresentation(this)}:{}),...(host?{explainTypes:this.explainTypes,review:this.answerReview(),distribution:this.hostDistribution(),buzzOrder:this.hostBuzzOrder(),rundown:this.questionRundown(),next:this.quiz.questions[this.index+1]?.title}: {})};}
  dispose(){clearTimeout(this.finaleTimer);clearTimeout(this.timer);clearTimeout(this.tieTimer);}
 }
 
