@@ -15,6 +15,31 @@ export function moveQuestion(questions,source,target,round){
  const [q]=questions.splice(source,1);q.round=round;questions.splice(target-(source<target?1:0),0,q);return true;
 }
 
+export function answerShuffleStatus(questions){
+ const choices=questions.filter(q=>['choice','multiple','buzzer','truefalse','poll','majority','minority'].includes(q.type));
+ const enabled=choices.filter(q=>q.shuffleAnswers!==false).length;
+ return {total:choices.length,enabled,mode:enabled===choices.length?'on':enabled===0?'off':'mixed'};
+}
+
+export function renameRound(questions,round,value){
+ const name=value.trim(),fold=value=>value.normalize('NFKC').toLocaleLowerCase('nl');
+ if(!name||name.length>100)throw Error('Gebruik een rondenaam van 1 tot 100 tekens.');
+ if(!questions.some(q=>q.round===round))throw Error('Deze ronde bestaat niet meer.');
+ if(questions.some(q=>q.round!==round&&fold(q.round.trim())===fold(name)))throw Error('Deze rondenaam bestaat al. Kies een andere naam.');
+ questions.forEach(q=>{if(q.round===round)q.round=name;});
+ return name;
+}
+
+export function moveRound(questions,round,direction){
+ const rounds=[...new Set(questions.map(q=>q.round))],index=rounds.indexOf(round),target=index+direction;
+ if(![-1,1].includes(direction)||index<0||target<0||target>=rounds.length)return false;
+ [rounds[index],rounds[target]]=[rounds[target],rounds[index]];
+ const groups=new Map(rounds.map(name=>[name,[]]));
+ questions.forEach(q=>groups.get(q.round).push(q));
+ questions.splice(0,questions.length,...rounds.flatMap(name=>groups.get(name)));
+ return true;
+}
+
 export function groupQuestionsByRound(questions){
  const groups=new Map();
  for(const question of questions){

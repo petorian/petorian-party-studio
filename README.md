@@ -58,6 +58,12 @@ De broncode is beschikbaar onder de [PolyForm Noncommercial License 1.0.0](LICEN
 
 ### Antwoordvolgorde en toelichting
 
-Vanaf 0.3.5 kies je per keuzevraag bij **Eigenschappen → Antwoorden husselen** of de antwoorden bij een nieuwe spelavond worden gehusseld. Standaard staat dit aan; uit behoudt de Studio-volgorde. Via **Quizinstellingen → Alles uitzetten / Alles aanzetten** pas je de keuze toe op alle bestaande vragen. Daarna kun je per vraag afwijken. Klik op **Bewaren** en start een nieuwe spelavond om de gewijzigde quiz te gebruiken. Rangschikvragen behouden hun eigen spelmechanisme.
+Vanaf 0.3.5 kies je per keuzevraag bij **Eigenschappen → Antwoorden husselen** of de antwoorden bij een nieuwe spelavond worden gehusseld. Standaard staat dit aan; uit behoudt de Studio-volgorde. Via **Quizinstellingen → Antwoorden husselen → Aan bij alle keuzevragen / Uit bij alle keuzevragen** pas je de keuze toe op alle bestaande vragen. Daarna kun je per vraag afwijken. Klik op **Bewaren** en start een nieuwe spelavond om de gewijzigde quiz te gebruiken. Rangschikvragen behouden hun eigen spelmechanisme.
 
 Onder de antwoorden vind je **Bij het juiste antwoord**. Voeg een uitleg, een afbeelding of beide toe. Afbeeldingen kun je uploaden (PNG, JPG, GIF, WebP; maximaal 50 MB) of via een HTTPS-afbeeldingslink toevoegen. Gebruik **Onthul antwoord** in de podiumpreview om het resultaat te bekijken. Uitleg en afbeelding verschijnen pas bij de onthulling op het podium. Lokale afbeeldingen en husselvoorkeuren gaan mee bij export/import via **.pquiz**; externe afbeeldingen blijven internet vereisen. Gebruik voor deze nieuwe velden versie 0.3.5 of hoger bij importeren.
+
+### Quizinstellingen en rondes beheren (0.3.6)
+
+In **Quizinstellingen** hebben **Antwoord onthullen** en **Antwoorden husselen** dezelfde bediening. De husselkeuze toont automatisch **Verschilt per vraag** zodra keuzevragen verschillende instellingen hebben. De telling geeft aan bij hoeveel keuzevragen husselen aan staat. Een keuze voor alle vragen past alleen de bestaande keuzevragen aan; nieuwe vragen beginnen standaard met husselen aan.
+
+Klik op **⋮ naast een rondenaam** om **Naam wijzigen**, **Omhoog verplaatsen** of **Omlaag verplaatsen** te kiezen. Dit werkt ook bij ingeklapte rondes. Een nieuwe naam geldt voor alle vragen in de ronde; een reeds gebruikte rondenaam wordt geweigerd. Verplaatsen neemt de hele ronde mee en behoudt de onderlinge vraagvolgorde. Vraagnummering en de geselecteerde vraag worden bijgewerkt. Klik op **Bewaren** om wijzigingen vast te leggen; een al lopende spelavond verandert hierdoor niet.

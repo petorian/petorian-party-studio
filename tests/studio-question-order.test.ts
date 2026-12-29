@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {groupQuestionsByRound,insertQuestion,moveQuestion,questionDropIndex} from '../public/studio-library.js';
+import {groupQuestionsByRound,insertQuestion,moveQuestion,questionDropIndex,renameRound,moveRound,answerShuffleStatus} from '../public/studio-library.js';
 
 test('toevoegen aan ronde 1 plaatst de nieuwe vraag na vraag 6 en voor ronde 2',()=>{
  const questions=Array.from({length:10},(_,i)=>({id:String(i),round:i<6?'Ronde 1':'Ronde 2'}));
@@ -44,4 +44,39 @@ test('slepen voegt tussen vragen in en corrigeert de index bij omlaag verplaatse
  assert.equal(moveQuestion(questions,0,4,'B'),true);
  assert.deepEqual(questions,[b,c,d,a]);
  assert.equal(a.round,'B');
+});
+
+test('husselstatus volgt automatisch alle aan, gemengd en alle uit en telt alleen keuzevragen',()=>{
+ const questions=Array.from({length:16},()=>({type:'choice',shuffleAnswers:true}));
+ assert.deepEqual(answerShuffleStatus(questions),{total:16,enabled:16,mode:'on'});
+ questions[0].shuffleAnswers=false;
+ assert.deepEqual(answerShuffleStatus(questions),{total:16,enabled:15,mode:'mixed'});
+ questions.forEach(q=>q.shuffleAnswers=false);
+ assert.deepEqual(answerShuffleStatus([...questions,{type:'ranking',shuffleAnswers:true},{type:'text',shuffleAnswers:true}]),{total:16,enabled:0,mode:'off'});
+ assert.deepEqual(answerShuffleStatus([{type:'choice'}]),{total:1,enabled:1,mode:'on'});
+ assert.equal(answerShuffleStatus([{type:'text'}]).total,0);
+});
+
+test('rondenaam wijzigen behoudt vragen en weigert lege, dubbele of te lange namen zonder samenvoegen',()=>{
+ const a={id:'a',round:'Ronde A',options:['Een','Twee'],correct:1,explanation:'Toelichting'},b={id:'b',round:'Ronde A'},c={id:'c',round:'Ronde B'};
+ const questions=[a,b,c];
+ for(const name of ['','  ','x'.repeat(101),'ronde b','Ｒｏｎｄｅ Ｂ'])assert.throws(()=>renameRound(questions,'Ronde A',name));
+ assert.deepEqual(questions.map(q=>q.round),['Ronde A','Ronde A','Ronde B']);
+ assert.equal(renameRound(questions,'Ronde A','  Introductie  '),'Introductie');
+ assert.deepEqual(questions.map(q=>q.round),['Introductie','Introductie','Ronde B']);
+ assert.equal(questions[0],a);assert.equal(a.correct,1);assert.equal(a.explanation,'Toelichting');assert.deepEqual(a.options,['Een','Twee']);
+ assert.throws(()=>renameRound(questions,'Onbekend','Nieuw'));
+ assert.equal(renameRound(questions,'Introductie','INTRODUCTIE'),'INTRODUCTIE');
+});
+
+test('hele ronde verplaatsen behoudt interne volgorde, identiteit en grenzen; toevoegen volgt nieuwe nummering',()=>{
+ const a={id:'a',round:'A'},b={id:'b',round:'A'},c={id:'c',round:'B'},d={id:'d',round:'B'},e={id:'e',round:'C'};
+ const questions=[a,b,c,d,e];
+ assert.equal(moveRound(questions,'A',-1),false);assert.equal(moveRound(questions,'C',1),false);assert.equal(moveRound(questions,'X',1),false);assert.equal(moveRound(questions,'A',2),false);
+ assert.deepEqual(questions,[a,b,c,d,e]);
+ assert.equal(moveRound(questions,'B',-1),true);assert.deepEqual(questions,[c,d,a,b,e]);
+ assert.equal(questions.findIndex(q=>q.id==='a'),2);
+ assert.equal(moveRound(questions,'B',1),true);assert.deepEqual(questions,[a,b,c,d,e]);
+ assert.equal(moveRound(questions,'A',1),true);assert.deepEqual(questions,[c,d,a,b,e]);
+ const added={id:'nieuw',round:'B'};assert.equal(insertQuestion(questions,added),2);assert.deepEqual(questions,[c,d,added,a,b,e]);
 });

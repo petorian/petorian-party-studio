@@ -12,3 +12,5 @@ Voorgestelde bestemming is de openbare repository `petorian/petorian-party-studi
 - De schone npm-installatie, TypeScript-build en 78 regressietests slaagden. Lokale links en assets in de gebouwde pagina’s zijn gecontroleerd. De browserverbinding naar de lokale testserver liep vast. De volledige desktop- en mobiele browsercontrole staat nog open.
 
 Versie 0.3.5 bundelt husselvoorkeuren per vraag en antwoorduitleg met onthullingsafbeeldingen. De Windows-ZIP en brontag v0.3.5 horen bij dezelfde openbare broncommit. De vaste releaseverwijzing blijft behouden.
+
+Versie 0.3.6 bundelt consistente quizinstellingen en het rondemenu. De brontag v0.3.6 en Windows-ZIP verwijzen naar dezelfde schone openbare broncommit. De homepage toont automatisch de versie uit package.json.

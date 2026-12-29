@@ -6,7 +6,7 @@ import {avatars as avatar,avatarCatalog} from '/assets/avatars.js?v=navigation-1
 import {inputView,bindInputs,getAnswerDraft,formatAnswer,isInput,questionTypes} from '/assets/question-ui.js?v=review-4';
 import {chooseHostQuiz} from '/assets/host-library.js?v=navigation-16';
 import {renderStage,tickStage,updateStageCounts,resetStage} from '/assets/stage.js?v=answer-detail';
-import {openStudio} from '/assets/studio.js?v=shuffle-status';
+import {openStudio} from '/assets/studio.js?v=round-settings';
 const $=s=>document.querySelector(s),root=$('#app');
 const studioPreview=new URLSearchParams(location.search).has('studioPreview')&&parent!==window,hostPreview=new URLSearchParams(location.search).has('hostPreview')&&parent!==window;let hostDesk,setupInitial,setupWaiting=new URLSearchParams(location.search).has('setup');
 const path=location.pathname,host=path==='/host'||path==='/diagnostics',player=path==='/play',stage=path==='/stage';

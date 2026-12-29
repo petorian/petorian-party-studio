@@ -257,4 +257,4 @@
   background: var(--ui-accent,var(--accent));
   color: var(--ui-on-accent,var(--bg));
 }
-.quiz-shuffle-settings{border:1px solid var(--line);border-radius:8px;margin:16px 0;padding:12px 16px}.quiz-shuffle-settings legend{padding:0 6px;font-weight:650}.quiz-shuffle-settings .actions{display:flex;flex-wrap:wrap;gap:8px}.quiz-shuffle-settings p{line-height:1.5}
+.studio-round-group{position:relative;margin:8px 0 14px}.studio-round-group>.studio-round{margin:0}.studio-round-group>.studio-round>summary{padding-right:30px;align-items:center;min-height:40px}.studio-round-group .round-context{top:9px;right:2px}.studio-round-group .round-context>div{min-width:190px}.studio-round-group .round-context>summary{color:var(--accent)}.round-name-dialog .round-name-error{color:var(--show-bad,var(--theme-bad,#d74357))}.round-name-dialog .actions{display:flex;justify-content:flex-end;gap:8px}.studio-shell #quiz-settings-dialog p{line-height:1.5}
