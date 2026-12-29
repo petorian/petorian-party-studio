@@ -12,7 +12,7 @@ Met **⇄ Husselen** boven de vragenlijst hussel je de vragen binnen hun rondes.
 
 ## Lokaal draaien
 
-**Windows-download tijdelijk gepauzeerd.** Er is een antivirusdetectie gemeld bij het Windows-pakket. Gebruik het eerder gedownloade pakket voorlopig niet. Het onderzoek loopt; er is nog geen nieuw pakket vrijgegeven.
+Voor Windows x64 kun je het [Party Studio-pakket](https://github.com/petorian/petorian-party-studio/releases/latest) downloaden. Pak het ZIP-bestand volledig uit en dubbelklik op **Start Party Studio.cmd**. De browser opent automatisch. Node.js is inbegrepen.
 
 Vergelijk het versienummer in de appheader met de versie in de ZIP-naam. De releasepagina blijft het vaste adres voor de nieuwste download. De ZIP bevat de startquiz. De extra voorbeeldquiz en bijbehorende media staan in deze bronrepository.
 
